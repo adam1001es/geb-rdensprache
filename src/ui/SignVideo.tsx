@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Sign } from '../engine/types'
 import { useProfile } from '../store'
+import { Film } from './Film'
 
 /**
  * Spielt eine Gebärde in Schleife. Die Clips sind sehr kurz, darum gibt es nach
@@ -23,10 +24,16 @@ export function SignVideo({ sign, controls = false, slow: slow0 = false, small =
     if (!v) return
     v.defaultPlaybackRate = rate
     v.playbackRate = rate
+    const start = () => { v.play().catch(() => {}) }
     if (paused) v.pause()
-    else v.play().catch(() => { /* Autoplay gesperrt: der Start-Knopf bleibt */ })
-    return () => clearTimeout(timer.current)
-  }, [rate, paused, sign.id, failed])
+    else v.play().catch((e: DOMException) => {
+      // Stromsparmodus sperrt das automatische Abspielen: Knopf auf „Weiter“ stellen, beim nächsten Tippen starten.
+      if (e.name !== 'NotAllowedError' || ref.current !== v) return
+      if (controls) setPaused(true)
+      else document.addEventListener('click', start, { once: true })
+    })
+    return () => { clearTimeout(timer.current); document.removeEventListener('click', start) }
+  }, [rate, paused, sign.id, failed, controls])
 
   const again = () => {
     timer.current = window.setTimeout(() => {
@@ -43,7 +50,7 @@ export function SignVideo({ sign, controls = false, slow: slow0 = false, small =
   )
   return (
     <div className={`buehne${small ? ' klein' : ''}`}>
-      <video
+      <Film
         key={sign.id} ref={ref} src={sign.src} poster={sign.poster} muted playsInline autoPlay preload="auto"
         className={leftHanded ? 'gespiegelt' : ''} onEnded={again} onError={() => setFailed(true)}
         aria-label={label ?? 'Gebärde als Video'}

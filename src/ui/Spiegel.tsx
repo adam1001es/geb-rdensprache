@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Film } from './Film'
 
 /** Kamera als Spiegel. Das Bild bleibt am Gerät: Es wird weder gespeichert noch gesendet. */
 export function Spiegel({ onClose }: { onClose: () => void }) {
@@ -17,7 +18,7 @@ export function Spiegel({ onClose }: { onClose: () => void }) {
   }, [])
   return (
     <div className="buehne spiegel">
-      {err ? <p>{err}</p> : <video ref={ref} autoPlay playsInline muted className="gespiegelt" aria-label="Dein Spiegelbild" />}
+      {err ? <p>{err}</p> : <Film ref={ref} autoPlay playsInline muted className="gespiegelt" aria-label="Dein Spiegelbild" />}
       <div className="video-knoepfe"><button onClick={onClose}>✕ Spiegel aus</button></div>
     </div>
   )

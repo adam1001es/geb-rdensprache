@@ -137,10 +137,13 @@ input:focus-visible { border-color: var(--haupt); outline-offset: 0; }
 
 /* ---- Video-Bühne ---- */
 .buehne { position: relative; width: 100%; max-width: min(100%, 420px); margin-inline: auto; aspect-ratio: 1; border-radius: 26px; overflow: hidden; background: var(--video); display: grid; place-items: center; }
-.buehne > video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.film { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.film > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.film > video { pointer-events: none; }
+.film > canvas { z-index: 1; background: var(--video) center / cover; }
 .buehne.klein { border-radius: 16px; pointer-events: none; }
 .buehne.fehler, .spiegel:has(p) { padding: 20px; align-content: center; gap: 12px; text-align: center; color: var(--tinte); }
-.video-knoepfe { position: absolute; inset: auto 10px 10px; display: flex; justify-content: space-between; gap: 8px; }
+.video-knoepfe { position: absolute; z-index: 2; inset: auto 10px 10px; display: flex; justify-content: space-between; gap: 8px; }
 .video-knoepfe button { min-height: 44px; padding: 6px 14px; border-radius: 99px; background: #ffffffe8; color: var(--tinte); font-weight: 600; font-size: 1rem; }
 .video-knoepfe [aria-pressed='true'] { background: var(--sonne); }
 .zwei-buehnen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; width: 100%; }
