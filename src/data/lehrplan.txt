@@ -1,0 +1,158 @@
+# Lehrplan. Aufbau:
+#   == id | Titel | Untertitel | Emoji | Farbe | gruppe (start/alltag/beruf) | kinder ja/nein
+#   Einheit: Emoji Katalogtitel=Anzeige; Emoji Katalogtitel; …
+# „=Anzeige“ ist nur nötig, wenn das Wort anders angezeigt werden soll als im Katalog.
+
+== start | Erste Schritte | Damit fängt jeder an | 🌱 | #00857c | start | ja
+Die ersten fünf: 👤 ich; 🥺 bitte; ❌ Nein=nein; ✅ Stimmt=stimmt; 🤗 begrüßen
+Gut verstehen: 💡 Verstehen=verstehen; 🔁 Wiederholen=wiederholen; 🐢 Langsam=langsam; 🤷 Keine Ahnung=keine Ahnung; 👀 schau
+Fragen stellen: ❓ fragen; 💭 Was=was; 🧑 wer; 🕐 wann; 🧭 wohin
+Was ich brauche: 🆘 helfen; 📌 brauchen; ⏳ warten; 🔍 Suchen=suchen; 🚻 wc=WC
+Menschen: 🧍 Mensch; 🧒 Kind; 👩 Erwachsene; 👦 Freund; 👧 Freundin
+Wie geht es dir: 😊 Glücklich=glücklich; 😢 Traurig=traurig; 😡 böse; 😨 Angst; 😌 zufrieden
+
+== familie | Familie | Mama, Papa und alle anderen | 👨‍👩‍👧 | #c2410c | alltag | ja
+Ganz nah: 👩 Mama; 👨 Papa; 👦 Bruder; 👧 Schwester; 👶 Baby
+Eltern und Kinder: 👩‍🦰 Mutter; 👨‍🦰 Vater; 👫 Eltern; 👧 Tochter; 👦 Sohn
+Verwandte: 🧔 Onkel; 👱‍♀️ Tante; 🧑 Cousin; 👩 Cousine; 🧒 Neffe
+Zusammen leben: 🏡 Familie; ❤️ Liebe; 💍 Heiraten=heiraten; 💑 Ehepaar; 🫂 zusammen
+
+== zahlen | Zahlen | Zählen mit den Händen | 🔢 | #1d4ed8 | alltag | ja
+Die ersten Zahlen: 1️⃣ ein; 2️⃣ zwei; 3️⃣ drei; 4️⃣ vier; 5️⃣ Fünf=fünf
+Weiter zählen: 6️⃣ Sechs=sechs; 8️⃣ acht; 9️⃣ neun; 🔟 zehn; 0️⃣ Null=null
+Über zehn: 🔢 zwölf; 🔢 dreizehn; 🔢 vierzehn; 🔢 sechzehn; 🔢 siebzehn
+Große Zahlen: 🔢 zwanzig; 🔢 vierzig; 🔢 fünfzig; 💯 Hundert=hundert; 🔢 tausend
+
+== tiere | Tiere | Vom Igel bis zum Eisbären | 🐻 | #a16207 | alltag | ja
+Lieblingstiere: 🐶 Hund; 🐴 Pferd; 🐻 Bär; 🐭 Maus; 🐾 Tier
+Klein und flink: 🐝 Biene; 🦋 Schmetterling; 🦔 Igel; 🐍 Schlange; 🦌 Reh
+Groß und stark: 🐻‍❄️ Eisbär; 🦓 Zebra; 🐂 Stier; 🫏 Esel
+
+== farben | Farben | Bunt wie der Regenbogen | 🎨 | #be185d | alltag | ja
+Kräftige Farben: 🔴 Rot=rot; 🔵 blau; 🟢 Grün=grün; 🟤 braun; ⚪ weiß
+Zarte Farben: 🌸 Rosa=rosa; 🟣 Lila=lila; 🟠 Orange (Farbe)=orange; 🩶 Grau=grau; 🩵 Türkis=türkis
+Es glitzert: 🥇 Gold; 🥈 Silber; 🎉 bunt; 🎨 Farbe; 🌈 Regenbogen
+
+== essen | Essen und Trinken | Vom Frühstück bis zur Marille | 🍎 | #b91c1c | alltag | ja
+Durst: 🥤 Trinken=trinken; 💧 Wasser; 🥛 Milch; 🫖 Tee; 🥵 Durst
+Obst: 🍎 Apfel; 🍌 Banane; 🍐 Birne; 🍓 Erdbeere; 🍋 Zitrone
+Gemüse: 🍅 Tomate; 🥒 Gurke; 🥕 Karotte; 🫑 Paprika; 🧅 Zwiebel
+Auf dem Teller: 🥚 Ei; 🍲 Suppe; 🌭 Wurst; 🍫 Schokolade; 🍨 Nachspeise
+Mahlzeiten: 🥐 Frühstück; 🍽️ Mittagessen; 🌙 Abendessen; 😋 Appetit; 👩‍🍳 kochen
+Typisch Österreich: 🫘 Fisolen; 🍑 Marille; 🌰 Maroni; 🍷 Wein; 🍺 Bier
+Im Restaurant: 🍴 Restaurant; 📝 bestellen; 🧾 Rechnung; 💶 bezahlen; 😋 Gefallen=gefallen
+
+== gefuehle | Gefühle | Zeigen, wie es dir geht | 💛 | #7e22ce | alltag | ja
+Schöne Gefühle: 😄 Freude; 🥰 lieb; 🦁 Mut; 🏅 stolz; 🤣 Spaß
+Schwere Gefühle: 😞 enttäuscht; 😬 Nervös=nervös; 🤯 Stress; 😒 Neidisch=neidisch; 😭 weinen
+So sind Menschen: 🙂 nett; 😁 Freundlich=freundlich; 🤍 Ehrlich=ehrlich; 😇 brav; 😤 Grantig=grantig
+Miteinander: 👯 Freundschaft; 🔐 vertrauen; 🎖️ Respekt; 🍀 hoffen; 💕 verlieben
+
+== zuhause | Zuhause | Küche, Bad und Bett | 🏠 | #0f766e | alltag | ja
+Räume: 🏠 Wohnung; 🍳 Küche; 🛁 Bad; 🛏️ Schlafzimmer; 🛋️ Wohnzimmer
+Möbel: 🛏️ Bett; 🛋️ Sofa; 🪑 Sessel; 🗄️ Kasten (Möbel)=Kasten; 🧶 Teppich
+Im Haushalt: 🧽 Putzen=putzen; 🧺 waschen; 🗑️ Müll; 😴 schlafen; 🧹 Haushalt
+Küche und Bad: 🥄 Löffel; 🍽️ Teller; 🥣 Geschirr; 🛁 Badewanne; 🧖 Handtuch
+
+== kleidung | Kleidung | Von der Mütze bis zu den Socken | 👕 | #4338ca | alltag | ja
+Jeden Tag: 👖 Hose; 🧥 Jacke; 👗 Kleid; 🧶 Pullover; 🧦 Socken
+Wenn es kalt ist: 🎩 Hut; 🧢 Mütze; 🧣 Schal; 👢 Stiefel; 🔥 Warm=warm
+Dazu passt: 👗 Rock; 👔 Anzug; 🪢 Gürtel; 👜 Tasche; 🎒 Rucksack
+
+== freizeit | Freizeit und Sport | Spielen, tanzen, Schi fahren | ⚽ | #15803d | alltag | ja
+Spiel und Spaß: 🎲 Spielen=spielen; ⚽ Ball; 🏃 Sport; 🏊 Schwimmen=schwimmen; 💃 tanzen
+Im Winter: ⛷️ Schifahren; ⛸️ Eislaufen; 🎿 Langlauf; 🧊 Eis (Glatteis)=Glatteis; 🧖 Sauna
+Kreativ sein: 🖌️ Malen=malen; ✂️ basteln; 🎸 Gitarre; 🎹 Klavier; 🎵 Musik
+Ausgehen: 🎬 Kino; 🎭 Theater; 🏛️ Museum; 🎉 Party; 🎁 feiern
+
+== maerchen | Märchen | Froschkönig und Frau Holle | 🏰 | #9d174d | alltag | ja
+Bekannte Märchen: 🧺 Rotkäppchen; 🍎 Schneewittchen; 🌹 Dornröschen; 👠 Aschenputtel; 🐸 Froschkönig
+Märchenwelt: 🧙 Hexe; 🏰 Schloss (Burg)=Schloss; ❄️ Frau Holle; 🍪 Hänsel Gretel=Hänsel und Gretel; 👼 Engel
+Fantasie: 🤡 Clown; 👑 Kaiser; 🧦 Pippi Langstrumpf; 🎅 Nikolaus; 🌙 Träumen=träumen
+
+== natur | Natur und Wetter | Berge, Seen und Donner | 🌲 | #166534 | alltag | ja
+Draußen: 🌳 Baum; 🌼 Blume; ⛰️ Berg; 🏞️ See; 🌲 Wald
+Wetter: 🌤️ Wetter; 💨 Wind; 🌪️ Sturm; ⛈️ donner=Donner; ☁️ bewölkt
+Entdecken: 🏞️ Fluss; 🌊 Meer; 🏝️ Insel; 🪨 Stein; ⭐ Stern
+
+== zeit | Zeit | Wochentage, Monate, Uhr | 🗓️ | #0369a1 | alltag | ja
+Heute und morgen: 📍 heute; ⏪ Gestern=gestern; ⚡ jetzt; ⏩ später; 🔜 sofort
+Wochentage: 📅 Montag; 📅 Dienstag; 📅 Donnerstag; 📅 Freitag; 📅 Sonntag
+Der Tag: 🌅 Früh=früh; ☀️ Vormittag; 🕛 Mittag; 🌇 Nachmittag; 🌙 Nacht
+Zeitspannen: ⏱️ Minute; ⏰ Stunde; 📆 Woche; 🎈 Wochenende; 🗓️ Jahr
+Erste Jahreshälfte: ❄️ Jänner; 🎭 Februar; 🌱 März; 🌧️ April; 🌷 Mai
+Zweite Jahreshälfte: 🌞 Juli; 🏖️ August; 🍎 September; 🍂 Oktober; 🌫️ November
+Jahreszeiten: 🌸 Frühling; ☀️ Sommer; 🍁 Herbst; 🌞 Juni; 🔄 immer
+
+== unterwegs | Unterwegs | Öffis, Reise, Weg finden | 🚆 | #b45309 | alltag | ja
+Öffis: 🚇 U-Bahn; 🚌 Autobus; 🚆 Bahn; 🚕 Taxi; 🚗 fahren
+Am Bahnhof: 🚉 Bahnhof; 🚏 Haltestelle; 🛤️ Bahnsteig; 🚪 einsteigen; 🏁 Ankunft
+Weg finden: 🛣️ Straße; ↪️ Ecke; 🧭 Richtung; 🌉 Brücke; 🗺️ Stadtplan
+Auf Reisen: 🧳 Koffer; ✈️ Flughafen; 🌍 Reise; 🛂 Pass; 🏖️ Ausland
+Linien in Wien: 🔴 U eins=U1; 🟣 U zwei=U2; 🟠 U drei=U3; 🟢 U vier=U4; 🟤 U sechs=U6
+
+== oesterreich | Österreich | Städte und Bundesländer | 🏔️ | #c81e3a | alltag | ja
+Große Städte: 🎡 Wien; 🕰️ Graz; 🏭 Linz; 🎼 Salzburg; 🏔️ Innsbruck
+Hauptstädte: 🐉 Klagenfurt; ⛵ Bregenz; 🎻 Eisenstadt; 🏛️ St.Pölten=St. Pölten; 📍 Landeshauptstadt
+Bundesländer: 🌾 Niederösterreich; 🌻 Oberösterreich; 🌲 Steiermark; 🏞️ Kärnten; ⛰️ Tirol
+Noch mehr Land: 🍇 Burgenland; 🧀 Vorarlberg; 🗺️ Bundesland; 🎡 Prater; 🏰 Schönbrunn
+
+== einkaufen | Einkaufen und Geld | Vom Markt bis zur Kassa | 🛒 | #a21caf | alltag | nein
+Im Geschäft: 🛒 einkaufen; 🏪 Geschäft; 💳 Kassa; 💸 Teuer=teuer; 🏷️ billig
+Geld: 💶 Euro; 🪙 cent=Cent; 👛 Geldbörse; 🏧 Bankomat; 🏦 Bank (Geldinstitut)=Bank
+Wo kaufe ich ein: 🥖 Bäckerei; 🧼 Drogerie; 🧺 Markt; 🎪 Flohmarkt; ⭐ Preis
+Bezahlen und sparen: 🐷 Sparen=sparen; 💰 kosten; 🆓 gratis; 🔄 überweisen; 📉 Steuer
+
+== medizin | Medizin und Pflege | Für Ordination, Spital und Pflege | 🩺 | #0e7490 | beruf | nein
+Krank oder gesund: 🤒 krank; 💪 Gesund=gesund; ⚡ Schmerz; 🏥 Spital; 💊 Medizin
+Beschwerden: 🤕 Kopfschmerzen; 😷 Husten; 🚽 Durchfall; 🤧 allergisch; 📋 Beschwerden
+Der Körper oben: 🧍 Körper; 🙂 Kopf; 🧣 Hals; 👂 Ohr; 🫀 Herz
+Der Körper unten: 🫃 Bauch; 🦵 Bein; 🦶 Fuß; ☝️ Finger; 🧴 Haut
+Untersuchen: 🔎 untersuchen; 🩹 Behandlung; 🩸 blut=Blut; 📈 Blutdruck; 🧪 Labor
+Wer hilft: 🦷 Zahnarzt; 👩‍⚕️ Gynäkologin; 🧑‍⚕️ Pflegepersonal; 🧑‍🦽 Pflege; 🚑 Rettung
+Ansteckung: 🦠 Virus; 🧫 Bakterien; 🤧 Anstecken=anstecken; 🌡️ Krankheit; 🧼 Sauber=sauber
+Im Spital: 🔪 operiert; 🦴 Gips; ✂️ Eingriff; 🧴 Urin; 🩸 Blutung
+Schwangerschaft: 🤰 Schwanger=schwanger; 👶 Geburt; 🌸 Gebärmutter; 💊 Antibabypille; 🛡️ Verhütungsmittel
+Diagnose und Termin: 🎗️ Krebs; 🔁 chronisch; 🧈 Cholesterin; 🛟 Vorsorge; 📅 Termin
+
+== notfall | Notfall | Schnell das Richtige zeigen | 🚨 | #dc2626 | beruf | ja
+Hilfe holen: 🚑 Rettung; 🚒 Feuerwehr; 🚓 Polizei; 🆘 helfen; ❗ dringend
+Was ist passiert: 💥 Unfall; ⚡ Schmerz; 🩸 blut=Blut; 😮‍💨 passiert; 🚨 Alarm
+Warnen: ⚠️ Achtung; 🚧 Vorsicht; 🏃 schnell; 🛟 Sicherheit; 🕊️ Ruhe
+
+== technik | Technik und IT | Computer, Werkstatt, Maschinen | 🔧 | #334155 | beruf | nein
+Computer und Handy: 💻 Computer; 🌐 Internet; 📱 Handy; 🧩 App; 📲 Tablet
+Digital arbeiten: 📶 Wlan=WLAN; 💾 Daten; 🖱️ Klick (Mausklick)=Mausklick; 🔛 Einschalten=einschalten; 🧮 Programm
+Maschinen: ⚙️ Maschine; 🏎️ Motor; 🔌 elektrisch; ⚡ Strom; 🔋 Batterie
+Werkstatt: 🛠️ Werkstatt; 👨‍🔧 Mechaniker; 🔧 Reparieren=reparieren; 💔 Kaputt=kaputt; ❗ Störung
+Material: 🔩 Metall; 🧲 Eisen; 🪵 Holz; 🟠 Kupfer; 🛞 Gummi
+Prüfen und Sicherheit: ✅ Kontrolle; 🧪 testen; 🟢 Funktioniert=funktioniert; 🦺 Sicherheit; 📖 Bedienungsanleitung
+Fahrzeuge: 🚚 Lastwagen; 🚜 Traktor; 🛞 Reifen; 🛑 bremsen; 🛣️ Autobahn
+Bauen und Handwerk: 🏗️ bauen; 🪚 Tischler; 🎨 Lackierer; 🧱 Fliesen; 🏚️ renovieren
+
+== arbeit | Arbeit und Büro | Team, Termin, Vertrag | 💼 | #1e40af | beruf | nein
+Im Beruf: 💼 arbeiten; 🪪 Beruf; 🏢 Büro; 🏭 Firma; 🪑 Arbeitsplatz
+Im Team: 🧑‍💼 Kollege; 👥 Team; 🗣️ Sitzung; 📅 Termin; 📊 Projekt
+Bewerben: 📨 bewerben; 📄 Bewerbung; ✍️ Arbeitsvertrag; 💶 Lohn; 🎓 Ausbildung
+Mit Kunden: 🛍️ Kunde; 📦 Auftrag; ⏳ Frist; ☎️ Kontakt; 💡 Lösung
+Rechte am Arbeitsplatz: 📜 Kollektivvertrag; 🕘 Arbeitszeit; 📭 arbeitslos; 🚪 entlassen; 👵 Pension
+
+== schule | Schule und Bildung | Kindergarten bis Uni | 🎓 | #6d28d9 | beruf | ja
+In der Schule: 🏫 Schule; 📚 lernen; 👩‍🏫 Lehrer; 📝 Aufgabe; ⏸️ Pause
+Schreiben und zeichnen: ✍️ schreiben; ✏️ Stift; 📄 Papier; 🔤 Buchstabe; 🖍️ zeichnen
+Üben: 💪 üben; ✅ richtig; ❌ falsch; 🙈 Fehler; 🎨 Kindergarten
+Fächer: 🔢 Mathematik; 🧬 Biologie; ➕ Rechnen=rechnen; 🗣️ Deutsch; 📒 Fach
+Abschluss und Uni: 📜 Zeugnis; 🎓 Matura; 🏛️ Uni; 👨‍🏫 Vorlesung; 📚 Bibliothek
+
+== amt | Amt und Recht | Formulare, Behörde, Gericht | 🏛️ | #57534e | beruf | nein
+Beim Amt: 🏛️ Behörde; 📋 Formular; ✍️ Unterschreiben=unterschreiben; 🪪 Ausweis; 📨 Antrag
+Daten angeben: 📍 Adresse; 📅 Datum; 🖊️ ausfüllen; 📝 anmelden; ℹ️ Information
+Recht: ⚖️ Recht; 👩‍⚖️ Gericht; 🧑‍💼 Anwalt; 📜 Vertrag; 📣 Einspruch
+Anzeige und Schutz: 🚓 Polizei; 📢 Anzeige; 🎭 Betrug; 🛡️ Schutz; 🚫 Strafe
+Politik: 🗳️ Wahl; 🏛️ Parlament; 🤵 Bundespräsident; 👔 Bundeskanzler; 🧑‍🤝‍🧑 Bürger
+
+== kultur | Gehörlosenkultur | Sprache, Vereine, Rechte | 🧏 | #0d9488 | alltag | nein
+Sprache: 🗣️ Sprache; 🔤 Alphabet; 📖 Wörterbuch; 📐 Grammatik; 🏔️ Dialekt
+Dolmetschen: 🧑‍🏫 Dolmetscher; 🔀 dolmetschen; 🔄 übersetzen; 📡 Kommunikation; 💬 Gespräch
+Gemeinschaft: 🏛️ Gehörlosenbund; 🎭 Gehörlosentheater; 🏅 Gehörlosensportverband; 👥 Verein; 🎨 Kultur
+Gleiche Rechte: ♿ Barrierefrei=barrierefrei; 🌍 Inklusion; ⚖️ Diskriminierung; 🌈 Vielfalt; 🧭 Selbstbestimmt=selbstbestimmt

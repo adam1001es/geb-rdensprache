@@ -1,0 +1,20 @@
+# Gebärden, die (fast) gleich aussehen. Sie werden im Quiz nie gegeneinander
+# abgefragt. Ermittelt durch Bildvergleich aller Lehrplan-Videos.
+# „*“ davor: Hände praktisch gleich, der Mund macht den Unterschied → Hinweis beim Lernen.
+* Mama, Mutter
+* Papa, Vater
+* Sauber, Karotte
+* Strom, Batterie
+* brauchen, dringend
+Strom, bunt
+Batterie, bunt
+chronisch, immer
+chronisch, Reifen
+Reifen, Kind
+Unterschreiben, Vertrag
+lernen, Schule
+Mittag, Nachmittag
+schlafen, Herbst
+Rot, Rosa
+nett, Firma
+Respekt, Spital

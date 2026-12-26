@@ -1,0 +1,49 @@
+import type { Area, Sign } from '../engine/types'
+
+interface Entry { id: string; word: string; src: string; poster?: string; page: string }
+
+/** Liest lehrplan.txt und verknüpft jedes Wort mit dem Video aus dem Katalog. */
+export function build(text: string, katalog: Entry[], lokal: Set<string>, base: string, aehnlich = '') {
+  const local = (e: Entry): Sign => lokal.has(e.id)
+    ? { ...e, src: `${base}gebaerden/${e.id}.mp4`, poster: `${base}gebaerden/${e.id}.webp` }
+    : { ...e }
+  const signs = new Map<string, Sign>(katalog.map(e => [e.id, local(e)]))
+  const byTitle = new Map<string, Entry>()
+  for (const e of katalog) if (!byTitle.has(e.word)) byTitle.set(e.word, e)
+
+  const areas: Area[] = []
+  const missing: string[] = []
+  for (const raw of text.split('\n')) {
+    const line = raw.trim()
+    if (!line || line.startsWith('#')) continue
+    if (line.startsWith('==')) {
+      const [id, title, hint, emoji, color, group, kids] = line.slice(2).split('|').map(s => s.trim())
+      areas.push({ id, title, hint, emoji, color, group: group as Area['group'], kids: kids === 'ja', units: [] })
+      continue
+    }
+    const cut = line.indexOf(':')
+    const area = areas[areas.length - 1]
+    const ids: string[] = []
+    for (const part of line.slice(cut + 1).split(';')) {
+      const m = part.trim().match(/^(\S+)\s+([^=]+)(?:=(.+))?$/)
+      if (!m) { missing.push(part.trim()); continue }
+      const [, emoji, title, label] = m
+      const e = byTitle.get(title.trim())
+      if (!e) { missing.push(`${area.id}: ${title}`); continue }
+      const s = signs.get(e.id)!
+      // Beim ersten Vorkommen festlegen, damit ein Wort überall gleich aussieht.
+      if (!s.emoji) { s.emoji = emoji; s.word = (label ?? title).trim() }
+      ids.push(e.id)
+    }
+    area.units.push({ id: `${area.id}-${area.units.length + 1}`, title: line.slice(0, cut), signs: ids })
+  }
+  for (const raw of aehnlich.split('\n')) {
+    const line = raw.trim()
+    if (!line || line.startsWith('#')) continue
+    const [a, b] = line.replace(/^\*/, '').split(',').map(t => signs.get(byTitle.get(t.trim())?.id ?? ''))
+    if (!a || !b) { missing.push(`ähnlich: ${line}`); continue }
+    ;(a.twins ??= []).push(b.id); (b.twins ??= []).push(a.id)
+    if (line.startsWith('*')) { a.mouth = b.word; b.mouth = a.word }
+  }
+  return { areas, signs, missing }
+}
