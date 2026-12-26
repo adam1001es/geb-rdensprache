@@ -237,6 +237,7 @@ def process(path, out, det, mask, shirt):
     arm, hand = det(frames); prob = mask(frames, arm, hand)
     res = [shirt.frame(f, arm[i], prob[i]) for i, f in enumerate(frames)]
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{N}x{N}', '-r', str(fps), '-i', '-',
+        '-vf', 'scale=flags=accurate_rnd+full_chroma_int',      # sonst leichter Grünstich
         '-c:v', 'libx264', '-crf', '26', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-threads', '1', out], stdin=subprocess.PIPE)
     p.stdin.write(b''.join(r.tobytes() for r in res)); p.stdin.close()
     if p.wait(): raise RuntimeError('ffmpeg')
