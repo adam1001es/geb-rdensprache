@@ -23,7 +23,7 @@ export function SignDialog({ s, onClose }: { s: Sign; onClose: () => void }) {
       {c ? <p>Kommt wieder {relDay(c.due, today())}. {c.right}-mal gewusst.</p>
         : <button className="knopf leise" onClick={() => answer(s.id, 'gut')}>Merken und wiederholen</button>}
       <button className="knopf" autoFocus onClick={onClose}>Schließen</button>
-      {s.page && <p className="quelle">Video: equalizent / HandsUp, CC BY-SA 4.0 · <a href={s.page} target="_blank" rel="noreferrer">Original</a></p>}
+      {s.page && <p className="quelle">Video: equalizent / HandsUp, CC BY-SA 4.0{/^https?:/.test(s.src) ? '' : ', bearbeitet'} · <a href={s.page} target="_blank" rel="noreferrer">Original</a></p>}
     </Frage>
   )
 }

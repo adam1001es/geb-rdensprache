@@ -29,7 +29,7 @@ npm run build    # fertige Seite in dist/
 | `src/data/eigene.json` | eigene Aufnahmen (siehe unten) |
 | `src/data/katalog.json` | alle Gebärden des Anbieters, erneuern mit `npm run gebaerden` |
 
-Nach Änderungen am Lehrplan `npm run videos` ausführen (braucht ffmpeg), dann `npm test`.
+Nach Änderungen am Lehrplan `npm run videos` ausführen (braucht ffmpeg), dann `npm test`. Neue Videos zeigen die Figur zuerst im Original-Outfit; `scripts/tshirt.py` zieht ihr das T-Shirt an (Anleitung oben in der Datei, als Eingabe die Original-Videos in 1080 px verwenden).
 
 **Eigene Aufnahme ergänzen**, z. B. für ein fehlendes Wort: Video nach `public/gebaerden/eigen-danke.mp4` und Vorschaubild nach `public/gebaerden/eigen-danke.webp` legen, `"eigen-danke"` in `src/data/lokal.json` eintragen und in `eigene.json`:
 
@@ -45,4 +45,4 @@ Der Anbieter hat (Stand Dezember 2026) keine Videos für einige sehr häufige W�
 
 ## Quellen und Rechte
 
-Gebärdenvideos: [equalizent ST GmbH / HandsUp](https://handsup-web.eu) über [Kulturpool](https://kulturpool.at/institutionen/equalizent-wien), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de), verkleinert. Der Lernstand bleibt im Browser, es gibt kein Konto und kein Tracking. Die Kamera dient nur als Spiegel.
+Gebärdenvideos: [equalizent ST GmbH / HandsUp](https://handsup-web.eu) über [Kulturpool](https://kulturpool.at/institutionen/equalizent-wien), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Geändert: verkleinert, Kleidung der Figur digital in ein T-Shirt geändert. Der Lernstand bleibt im Browser, es gibt kein Konto und kein Tracking. Die Kamera dient nur als Spiegel.

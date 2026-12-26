@@ -121,7 +121,7 @@ export function Ich({ onNew }: { onNew: () => void }) {
         {msg && <p role="status">{msg}</p>}
       </section>
       <section className="quelle"><h2>Quellen</h2>
-        <p>Alle Gebärdenvideos: <a href="https://handsup-web.eu" target="_blank" rel="noreferrer">equalizent ST GmbH / Ausstellung HandsUp</a>, über <a href="https://kulturpool.at/institutionen/equalizent-wien" target="_blank" rel="noreferrer">Kulturpool</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. Die Videos wurden verkleinert.</p></section>
+        <p>Alle Gebärdenvideos: <a href="https://handsup-web.eu" target="_blank" rel="noreferrer">equalizent ST GmbH / Ausstellung HandsUp</a>, über <a href="https://kulturpool.at/institutionen/equalizent-wien" target="_blank" rel="noreferrer">Kulturpool</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. Geändert: Die Videos wurden verkleinert, und die Figur trägt hier ein T-Shirt.</p></section>
     </main>
   )
 }
