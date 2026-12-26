@@ -1,8 +1,10 @@
 """Zieht der Avatar-Figur ein T-Shirt an. Hände, Unterarme und Gesicht bleiben Original.
 
 Rumpf und Hintergrund stehen in allen Videos still. MediaPipe liefert Schulter und Ellbogen für
-die Ärmel. Ein kleines, nur für diese Figur trainiertes Netz (tshirt-maske.tflite) sagt je
-Bildpunkt, ob dort Hand oder Unterarm vor dem Körper ist. Diese Punkte werden nie verändert.
+die Ärmel und die Fingerpunkte. Was vor dem Shirt liegt, bleibt unverändert:
+- Hände: ein kleines, nur für diese Figur trainiertes Netz (tshirt-maske.tflite). Gelernt hat es
+  an Händen, die vor schwarzem Stoff freigestellt und auf Brust und Arme montiert wurden.
+- Unterarme: Kapsel Ellbogen → Handgelenk, deren Rand per Wasserscheide auf Bildkanten einrastet.
 
 Braucht: pip install mediapipe opencv-python-headless tensorflow-cpu, dazu die Modelle
 hand_landmarker.task und pose_landmarker_heavy.task von MediaPipe.
@@ -15,8 +17,11 @@ N = 540                                   # Arbeits- und Ausgabegröße
 K = N / 1080
 HEM = 0.70                                # Ärmellänge: Anteil Schulter → Ellbogen
 BOX = (slice(200, 440), slice(90, 450))   # Ausschnitt für das Netz
+BONES = [(0,1),(1,2),(2,3),(3,4),(0,5),(5,6),(6,7),(7,8),(5,9),(9,10),(10,11),(11,12),(9,13),(13,14),(14,15),(15,16),(13,17),(17,18),(18,19),(19,20),(0,17)]
 yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
 
+ell = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+ramp = lambda v, lo, hi: np.clip((v - lo) / (hi - lo), 0, 1)
 def seg(p, q):
     """Abstand jedes Bildpunkts zur Strecke p–q, Lage t entlang und seitlicher Versatz."""
     d = q - p; L2 = max(float(d @ d), 1.0); L = L2 ** .5
@@ -25,6 +30,14 @@ def seg(p, q):
     dist = np.hypot(xx - p[0] - c * d[0], yy - p[1] - c * d[1])
     side = ((xx - p[0]) * d[1] - (yy - p[1]) * d[0]) / L
     return dist, t, side
+
+def cap(m, p, q, r0, r1=None):
+    """Zeichnet eine dicke, sich verjüngende Linie in die Maske m."""
+    r1 = r0 if r1 is None else r1
+    p, q = np.asarray(p, float), np.asarray(q, float); d = q - p; L = np.hypot(*d) or 1; n = np.array([-d[1], d[0]]) / L
+    f = lambda v: tuple(int(round(c * 16)) for c in v)
+    cv2.circle(m, f(p), int(r0 * 16), 1, -1, cv2.LINE_8, 4); cv2.circle(m, f(q), int(r1 * 16), 1, -1, cv2.LINE_8, 4)
+    cv2.fillConvexPoly(m, np.array([f(p + n * r0), f(q + n * r1), f(q - n * r1), f(p - n * r0)], np.int32), 1, cv2.LINE_8, 4)
 
 def smooth(a, s=1.2):
     r = int(3 * s); w = np.exp(-.5 * (np.arange(-r, r + 1) / s) ** 2); w /= w.sum()
@@ -44,20 +57,28 @@ class Detect:
         from mediapipe.tasks import python as P
         from mediapipe.tasks.python import vision as V
         self.mp = mp
-        self.p = V.PoseLandmarker.create_from_options(V.PoseLandmarkerOptions(
-            base_options=P.BaseOptions(model_asset_path=os.path.join(models, 'pose_landmarker_heavy.task'))))
+        base = lambda f: P.BaseOptions(model_asset_path=os.path.join(models, f))
+        self.h = V.HandLandmarker.create_from_options(V.HandLandmarkerOptions(base_options=base('hand_landmarker.task'), num_hands=2,
+            min_hand_detection_confidence=.25, min_hand_presence_confidence=.25))
+        self.p = V.PoseLandmarker.create_from_options(V.PoseLandmarkerOptions(base_options=base('pose_landmarker_heavy.task')))
     def __call__(self, frames):
-        """Arme [Bild, Seite, Schulter/Ellbogen/Handgelenk, xy]. Seite 0 = im Bild links."""
-        n = len(frames); arm = np.full((n, 2, 3, 2), np.nan)
+        """Arme [Bild, Seite, Schulter/Ellbogen/Handgelenk, xy] und Hände [Bild, Seite, 21, xy]. Seite 0 = im Bild links."""
+        n = len(frames); arm = np.full((n, 2, 3, 2), np.nan); hand = np.full((n, 2, 21, 2), np.nan)
         for i, f in enumerate(frames):
-            q = self.p.detect(self.mp.Image(image_format=self.mp.ImageFormat.SRGB, data=cv2.cvtColor(f, cv2.COLOR_BGR2RGB))).pose_landmarks
-            if q:
-                a = np.array([[l.x * N, l.y * N] for l in q[0]]); arm[i, 0] = a[[12, 14, 16]]; arm[i, 1] = a[[11, 13, 15]]
-        v = arm.reshape(n, -1)
-        for j in range(v.shape[1]):     # Lücken zwischen Bildern füllen
-            g = ~np.isnan(v[:, j])
-            if g.any(): v[:, j] = np.interp(np.arange(n), np.where(g)[0], v[g, j])
-        return smooth(arm)
+            im = self.mp.Image(image_format=self.mp.ImageFormat.SRGB, data=cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
+            q = self.p.detect(im).pose_landmarks
+            if not q: continue
+            a = np.array([[l.x * N, l.y * N] for l in q[0]]); arm[i, 0] = a[[12, 14, 16]]; arm[i, 1] = a[[11, 13, 15]]
+            hs = [np.array([[l.x * N, l.y * N] for l in h]) for h in self.h.detect(im).hand_landmarks]
+            gap = lambda h, s: np.hypot(*(h[0] - arm[i, s, 2]))      # Hand gehört zum näheren Handgelenk
+            if len(hs) == 2: hand[i, 0], hand[i, 1] = hs[::-1] if gap(hs[1], 0) + gap(hs[0], 1) < gap(hs[0], 0) + gap(hs[1], 1) else hs
+            elif hs: hand[i, int(gap(hs[0], 1) < gap(hs[0], 0))] = hs[0]
+        for a in (arm, hand):           # Lücken zwischen Bildern füllen
+            v = a.reshape(n, -1)
+            for j in range(v.shape[1]):
+                g = ~np.isnan(v[:, j])
+                if g.any(): v[:, j] = np.interp(np.arange(n), np.where(g)[0], v[g, j])
+        return smooth(arm), hand
 
 class Mask:
     """Wahrscheinlichkeit „Hand oder Unterarm“ je Bildpunkt, über drei Bilder geglättet."""
@@ -67,14 +88,73 @@ class Mask:
         self.i = tf.lite.Interpreter(path, num_threads=1); self.i.allocate_tensors()
         self.a, self.b = self.i.get_input_details()[0]['index'], self.i.get_output_details()[0]['index']
         self.T = cv2.resize(template, (N, N), interpolation=cv2.INTER_AREA)[BOX].astype(np.float32)
-    def __call__(self, frames):
-        out = np.zeros((len(frames), N, N), np.float32)
+        T3 = cv2.GaussianBlur(cv2.resize(template, (N, N), interpolation=cv2.INTER_AREA), (3, 3), 0)
+        # Hüllkurve: Die Figur schwankt um 1–2 Bildpunkte, das soll nicht als Arm gelten.
+        self.lo = cv2.erode(T3, ell(5)).astype(np.int16); self.hi = cv2.dilate(T3, ell(5)).astype(np.int16)
+        self.inner = (np.abs(xx - 540 * K) < 95 * K) & (yy > 470 * K) & (yy < 690 * K)
+    def net(self, x):
+        x = x[BOX].astype(np.float32); p = np.zeros((N, N), np.float32)
+        self.i.set_tensor(self.a, np.concatenate([x / 127.5 - 1, np.clip((x - self.T) / 48, -2, 2)], -1)[None]); self.i.invoke()
+        p[BOX] = 1 / (1 + np.exp(-self.i.get_tensor(self.b)[0, ..., 0]))
+        return p
+    def hands(self, p, arm, hand):
+        """Netz-Ergebnis, aber nur in der Nähe der Hände."""
+        out = np.zeros((N, N), np.uint8)
+        for s in (0, 1):
+            E, W, H = arm[s, 1], arm[s, 2], hand[s]
+            wide, tight = np.zeros((N, N), np.uint8), np.zeros((N, N), np.uint8)
+            if np.isnan(H).any():
+                cap(wide, W, W + (W - E) / max(np.hypot(*(W - E)), 1) * 45, 48); out |= wide; continue
+            size = np.clip(np.hypot(*(H[9] - H[0])) / (85 * K), .85, 1.2)
+            for a, b in BONES:
+                palm = b in (1, 5, 9, 13, 17)
+                cap(wide, H[a], H[b], 34); cap(tight, H[a], H[b], (30 if palm else 21) * K * size)
+            cv2.fillConvexPoly(tight, cv2.convexHull(H[[0, 1, 5, 9, 13, 17]].astype(np.int32)), 1)
+            # Passen Fingerpunkte und Netz zusammen? Sonst zählt das Netz allein.
+            q = np.clip(H.astype(int), 0, N - 1); inside = (cv2.dilate((p > .5).astype(np.uint8), ell(5))[q[:, 1], q[:, 0]] > 0)[H[:, 1] > 205]
+            area = ((p > .5) & (wide > 0)).sum()
+            good = len(inside) and inside.mean() > .93 and ((p > .5) & (tight > 0)).sum() > .72 * area
+            out |= tight if good else wide
+        return p * cv2.GaussianBlur(out.astype(np.float32), (0, 0), .8)
+    def forearms(self, x, arm, hand):
+        X = x.astype(np.float32); B, G, R = X[..., 0], X[..., 1], X[..., 2]; mx, mn = X.max(2), X.min(2)
+        bg = (mx - mn < 7) & (np.abs(mn - 190) < 9); cloth = (mx < 62) & (mx - mn < 16)
+        band = (G > R + 35) & (G > 70) | (B > R + 25) & (B > G + 30)       # Armband
+        flesh = (R - B > 24) & (R - G > 9) & (B - G < 6)
+        xb = cv2.GaussianBlur(x, (3, 3), 0).astype(np.int16)
+        diff = np.maximum(np.maximum(self.lo - xb, xb - self.hi), 0).max(2)
+        sure, maybe, tattoo = (np.zeros((N, N), np.uint8) for _ in range(3))
+        for s in (0, 1):
+            E, W = arm[s, 1], arm[s, 2] if np.isnan(hand[s]).any() else hand[s, 0]
+            cap(sure, E + (W - E) * .22, W, 25 * K, 18 * K); cap(maybe, E, W, 58 * K, 36 * K)
+            if s: cap(tattoo, E, W, 58 * K, 36 * K)
+        grey = self.inner & ~flesh & ~band & (tattoo == 0)
+        sure = (sure > 0) & ~bg & ~grey | band & (cv2.dilate(maybe, ell(9)) > 0)
+        still = self.inner & (cv2.dilate((diff > 4).astype(np.uint8), ell(3)) == 0)
+        no = ~((maybe > 0) | sure) | bg | ((still | grey | cloth) & ~sure)
+        w = np.zeros((N, N), np.int32); w[no] = 1; w[sure] = 2; cv2.watershed(x.copy(), w)
+        m = ((w == 2) | sure).astype(np.uint8)
+        return cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_CLOSE, ell(3)), cv2.MORPH_OPEN, ell(3)).astype(np.float32)
+    def __call__(self, frames, arm, hand):
+        out = []
         for k, f in enumerate(frames):
-            x = cv2.resize(f, (N, N), interpolation=cv2.INTER_AREA)[BOX].astype(np.float32)
-            self.i.set_tensor(self.a, np.concatenate([x / 127.5 - 1, np.clip((x - self.T) / 48, -2, 2)], -1)[None]); self.i.invoke()
-            out[k][BOX] = 1 / (1 + np.exp(-self.i.get_tensor(self.b)[0, ..., 0]))
-        p = np.concatenate([out[:1], out, out[-1:]])
-        return np.maximum(out * .999, p[:-2] * .15 + p[1:-1] * .7 + p[2:] * .15)
+            x = cv2.resize(f, (N, N), interpolation=cv2.INTER_AREA)
+            p = self.net(x)
+            m = np.maximum(self.hands(p, arm[k], hand[k]), cv2.GaussianBlur(self.forearms(x, arm[k], hand[k]), (0, 0), .8))
+            # Sicherung: Große Flächen, die das Netz klar als Hand sieht, nie übermalen – auch wenn die Fingerpunkte danebenliegen.
+            rest = cv2.morphologyEx(((p > .6) & (m < .5)).astype(np.uint8), cv2.MORPH_OPEN, ell(11))
+            n, lab, st, _ = cv2.connectedComponentsWithStats(rest)
+            for j in range(1, n):
+                if st[j, 4] > 350: m = np.maximum(m, p * cv2.GaussianBlur(cv2.dilate((lab == j).astype(np.float32), ell(9)), (0, 0), .8))
+            n, lab, st, _ = cv2.connectedComponentsWithStats((m <= .5).astype(np.uint8), connectivity=4)
+            for j in range(1, n):       # winzige Löcher schließen
+                if st[j, 4] < 25: m[lab == j] = 1
+            n, lab, st, _ = cv2.connectedComponentsWithStats((m > .3).astype(np.uint8))
+            for j in range(1, n):       # lose Flecken entfernen
+                if st[j, 4] < 250: m[lab == j] = 0
+            out.append(m)
+        p = np.stack(out[:1] + out + out[-1:])
+        return p[:-2] * .2 + p[1:-1] * .6 + p[2:] * .2
 
 def fabric(seed=3):
     r = np.random.default_rng(seed)
@@ -82,8 +162,6 @@ def fabric(seed=3):
     b = cv2.GaussianBlur(r.normal(0, 1, (N, N)).astype(np.float32), (0, 0), sigmaX=22, sigmaY=1.2)
     return a / a.std() * .6 + b / b.std() * .5
 
-ell = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
-ramp = lambda v, lo, hi: np.clip((v - lo) / (hi - lo), 0, 1)
 
 class Shirt:
     def __init__(self, template):
@@ -126,7 +204,7 @@ class Shirt:
             paint |= sleeve
         # weiche, glatte Außenkante
         soft = ramp(cv2.GaussianBlur((paint | front & self.below).astype(np.float32), (0, 0), 1.6), .3, .7)
-        a = np.maximum(soft, (self.torso & ~bg).astype(np.float32)) * self.below
+        a = np.maximum(soft, (self.torso & ~bg).astype(np.float32)) * self.below * (cv2.dilate(paint.astype(np.uint8), ell(3)) > 0)
         a *= 1 - ramp(prob, .25, .6)
         a *= ramp(self.ring, 0, 1.5)
         val = np.where((self.ring < 13 * K) & (self.ring > 0), val * 1.22 + 2, val)
@@ -138,7 +216,7 @@ class Shirt:
 
 def process(path, out, det, mask, shirt):
     frames, fps = read(path)
-    arm, prob = det(frames), mask(frames)
+    arm, hand = det(frames); prob = mask(frames, arm, hand)
     res = [shirt.frame(f, arm[i], prob[i]) for i, f in enumerate(frames)]
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{N}x{N}', '-r', str(fps), '-i', '-',
         '-c:v', 'libx264', '-crf', '26', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-threads', '1', out], stdin=subprocess.PIPE)
