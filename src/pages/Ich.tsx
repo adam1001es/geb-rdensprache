@@ -5,14 +5,8 @@ import { curriculum, forecast } from '../engine/plan'
 import { longDate, toDate, today, WD, weekday } from '../engine/dates'
 import { SOLID_BOX } from '../engine/srs'
 import { AreaPicker } from '../ui/bits'
+import { AlsApp, dateiSpeichern } from '../ui/Geraet'
 import { DayPicker, TempoPicker } from './Start'
-
-function save(name: string, type: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }))
-  const a = Object.assign(document.createElement('a'), { href: url, download: name })
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
 
 /** Kalender-Datei mit wöchentlicher Erinnerung an den Lerntagen. */
 export function reminderIcs(days: number[], time: string, now: number): string {
@@ -79,12 +73,13 @@ export function Ich({ onNew }: { onNew: () => void }) {
         <div><dt>kommen noch</dt><dd>{open}</dd></div>
       </dl>
       <Vorschau />
+      <AlsApp />
       <section><h2>Tempo</h2><TempoPicker value={p.perDay} onChange={perDay => update({ perDay })} />
         <h3>Lerntage</h3><DayPicker days={p.days} onChange={days => update({ days })} />
         <h3>Erinnerung</h3>
-        <p>Lade eine Kalender-Datei herunter. Dein Handy erinnert dich dann an jedem Lerntag.</p>
+        <p>Lade die Kalender-Datei herunter und öffne sie. Dein Kalender erinnert dich dann an jedem Lerntag.</p>
         <div className="reihe"><input type="time" value={time} onChange={e => setTime(e.target.value || '18:00')} aria-label="Uhrzeit" />
-          <button className="knopf leise" onClick={() => save('gebaerden-ueben.ics', 'text/calendar', reminderIcs(p.days, time, today()))}>In den Kalender</button></div>
+          <button className="knopf leise" onClick={() => dateiSpeichern('gebaerden-ueben.ics', 'text/calendar', reminderIcs(p.days, time, today()))}>In den Kalender</button></div>
       </section>
       <section><h2>Meine Themen</h2>
         <AreaPicker areas={p.audience === 'kinder' ? areas.filter(a => a.kids) : areas} chosen={p.areas}
@@ -112,7 +107,7 @@ export function Ich({ onNew }: { onNew: () => void }) {
       <section><h2>Lernstand sichern</h2>
         <p>Dein Lernstand liegt nur auf diesem Gerät. Speichere ihn als Datei, wenn du das Gerät wechselst.</p>
         <div className="reihe">
-          <button className="knopf leise" onClick={() => save('handzeichen-lernstand.json', 'application/json', exportJson())}>Als Datei speichern</button>
+          <button className="knopf leise" onClick={() => dateiSpeichern('handzeichen-lernstand.json', 'application/json', exportJson(), true)}>Als Datei speichern</button>
           <label className="knopf leise datei">Datei laden<input type="file" accept="application/json,.json" onChange={async e => {
             const file = e.target.files?.[0]; e.target.value = ''
             if (file) setMsg(importJson(await file.text()) ? 'Lernstand geladen.' : 'Diese Datei enthält keinen Lernstand.')

@@ -6,6 +6,7 @@ import { relDay, today, WD, weekday } from '../engine/dates'
 import { SOLID_BOX } from '../engine/srs'
 import { vorladen } from '../ui/vorladen'
 import { Murmel } from '../ui/Murmel'
+import { AppHinweis } from '../ui/Geraet'
 import { WEEK } from './Start'
 import { startSession } from './Lernen'
 
@@ -71,6 +72,7 @@ export function Heute() {
         </ul>
         <p>{run > 1 ? `${run} Lerntage in Folge. ` : ''}{solid > 0 ? `${solid} Gebärden sitzen schon fest.` : `${Object.keys(p.cards).length} von ${order.length} Gebärden kennst du schon.`}</p>
       </section>
+      <AppHinweis />
     </main>
   )
 }

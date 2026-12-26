@@ -67,7 +67,7 @@ export function Wissen() {
       </Karte>
       <Karte id="weiter" emoji="🎓" title="Weiterlernen mit echten Menschen">
         <p>Eine App ersetzt keinen Kurs. Kurse mit gehörlosen Lehrenden gibt es bei den Gehörlosenverbänden der Bundesländer und an vielen Volkshochschulen.</p>
-        <ul>
+        <ul className="links">
           <li><a href="https://www.oeglb.at" target="_blank" rel="noreferrer">Österreichischer Gehörlosenbund</a></li>
           {ANDERE.map(a => <li key={a.url}><a href={a.url} target="_blank" rel="noreferrer">{a.name}</a> (Wörterbuch)</li>)}
         </ul>

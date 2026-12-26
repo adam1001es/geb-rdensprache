@@ -11,6 +11,7 @@ import { Lexikon } from './pages/Lexikon'
 import { Wissen } from './pages/Wissen'
 import { Ich } from './pages/Ich'
 import { Lernen } from './pages/Lernen'
+import { lernstandSchuetzen } from './ui/Geraet'
 
 const hash = () => location.hash.replace(/^#/, '') || '/heute'
 const NAV = [
@@ -30,6 +31,7 @@ function App() {
     window.addEventListener('hashchange', f)
     return () => window.removeEventListener('hashchange', f)
   }, [])
+  useEffect(() => { if (p) lernstandSchuetzen() }, [!p])
   if (!p || adding) return <Start cancel={p ? () => setAdding(false) : undefined} />
   const [, page, arg] = path.split('/')
   const kid = p.audience === 'kinder'
