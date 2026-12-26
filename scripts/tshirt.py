@@ -94,15 +94,12 @@ class Mask:
         self.lo = cv2.erode(T3, ell(5)).astype(np.int16); self.hi = cv2.dilate(T3, ell(5)).astype(np.int16)
         self.inner = (np.abs(xx - 540 * K) < 95 * K) & (yy > 470 * K) & (yy < 690 * K)
     def net(self, x):
-        """Liefert (gemeinsames Urteil beider Netze, Urteil von Netz a)."""
         x = x[BOX].astype(np.float32); x = np.concatenate([x / 127.5 - 1, np.clip((x - self.T) / 48, -2, 2)], -1)[None]; L = []
         for i in self.nets:
             i.set_tensor(i.get_input_details()[0]['index'], x); i.invoke(); L.append(i.get_tensor(i.get_output_details()[0]['index'])[0, ..., 0])
-        out = []
-        for l in (np.clip(L[0], -8, 8) * .4 + np.clip(L[1], -8, 8) * .6, L[0]):
-            p = np.zeros((N, N), np.float32); p[BOX] = 1 / (1 + np.exp(-l)); out.append(p)
-        return out
-    def hands(self, p, pa, arm, hand):
+        p = np.zeros((N, N), np.float32); p[BOX] = 1 / (1 + np.exp(-np.clip(L[0], -8, 8) * .4 - np.clip(L[1], -8, 8) * .6))
+        return p
+    def hands(self, p, arm, hand):
         """Netz-Ergebnis, aber nur in der Nähe der Hände. Sicher erkannte Finger bleiben immer frei."""
         out, core = np.zeros((N, N), np.uint8), np.zeros((N, N), np.uint8)
         for s in (0, 1):
@@ -115,15 +112,21 @@ class Mask:
                 palm = b in (1, 5, 9, 13, 17)
                 cap(wide, H[a], H[b], 34); cap(tight, H[a], H[b], (30 if palm else 21) * K * size)
             cv2.fillConvexPoly(tight, cv2.convexHull(H[[0, 1, 5, 9, 13, 17]].astype(np.int32)), 1)
-            # Passen Fingerpunkte und Netz zusammen? Sonst zählt das Netz allein.
-            q = np.clip(H.astype(int), 0, N - 1); inside = (cv2.dilate((p > .5).astype(np.uint8), ell(5))[q[:, 1], q[:, 0]] > 0)[H[:, 1] > 205]
+            # Arm- und Handerkennung sind unabhängig. Treffen sie sich am Handgelenk, stimmen die Fingerpunkte.
+            trust = np.hypot(*(H[0] - W)) < 48 * K
             area = ((p > .5) & (wide > 0)).sum()
-            good = len(inside) and inside.mean() > .93 and ((p > .5) & (tight > 0)).sum() > .72 * area
-            out |= tight if good else wide
-            safe = (cv2.dilate((pa > .5).astype(np.uint8), ell(3))[q[:, 1], q[:, 0]] > 0)[H[:, 1] > 205]
-            if len(safe) and safe.mean() > .88:
-                for a, b in BONES: cap(core, H[a], H[b], (15 if b in (1, 5, 9, 13, 17) else 12 if b < 3 else 8.5) * K * size)
+            out |= tight if trust and ((p > .5) & (tight > 0)).sum() > .55 * area else wide
+            if trust:
+                for a, b in BONES: cap(core, H[a], H[b], (19 if b in (1, 5, 9, 13, 17) else 14 if b < 3 else 11.5) * K * size)
+                cv2.fillConvexPoly(core, cv2.convexHull(H[[0, 1, 5, 9, 13, 17]].astype(np.int32)), 1)
         return np.maximum(p * cv2.GaussianBlur(out.astype(np.float32), (0, 0), .8), cv2.GaussianBlur(core.astype(np.float32), (0, 0), .8))
+    def logo(self, x):
+        """Graues Unterhemd mit Logo: unverändert gegenüber dem Ruhebild und nicht hautfarben."""
+        B, G, R = (x[..., c].astype(np.int16) for c in range(3))
+        flesh = (R - B > 24) & (R - G > 9) & (B - G < 6)
+        xb = cv2.GaussianBlur(x, (3, 3), 0).astype(np.int16)
+        same = np.maximum(np.maximum(self.lo - xb, xb - self.hi), 0).max(2) <= 4
+        return cv2.morphologyEx((same & ~flesh & self.inner).astype(np.uint8), cv2.MORPH_OPEN, ell(3)).astype(np.float32)
     def forearms(self, x, arm, hand):
         X = x.astype(np.float32); B, G, R = X[..., 0], X[..., 1], X[..., 2]; mx, mn = X.max(2), X.min(2)
         bg = (mx - mn < 7) & (np.abs(mn - 190) < 9); cloth = (mx < 62) & (mx - mn < 16)
@@ -147,8 +150,8 @@ class Mask:
         out = []
         for k, f in enumerate(frames):
             x = cv2.resize(f, (N, N), interpolation=cv2.INTER_AREA)
-            p, pa = self.net(x)
-            m = np.maximum(self.hands(p, pa, arm[k], hand[k]), cv2.GaussianBlur(self.forearms(x, arm[k], hand[k]), (0, 0), .8))
+            p = self.net(x) * (1 - cv2.GaussianBlur(self.logo(x), (0, 0), .8))
+            m = np.maximum(self.hands(p, arm[k], hand[k]) * (1 - self.logo(x)), cv2.GaussianBlur(self.forearms(x, arm[k], hand[k]), (0, 0), .8))
             # Sicherung: Große Flächen, die das Netz klar als Hand sieht, nie übermalen – auch wenn die Fingerpunkte danebenliegen.
             rest = cv2.morphologyEx(((p > .6) & (m < .5)).astype(np.uint8), cv2.MORPH_OPEN, ell(11))
             n, lab, st, _ = cv2.connectedComponentsWithStats(rest)
