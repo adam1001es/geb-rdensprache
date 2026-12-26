@@ -92,6 +92,7 @@ class Mask:
         T3 = cv2.GaussianBlur(cv2.resize(template, (N, N), interpolation=cv2.INTER_AREA), (3, 3), 0)
         # Hüllkurve: Die Figur schwankt um 1–2 Bildpunkte, das soll nicht als Arm gelten.
         self.lo = cv2.erode(T3, ell(5)).astype(np.int16); self.hi = cv2.dilate(T3, ell(5)).astype(np.int16)
+        self.near = 48                  # größter Abstand Handgelenk (Arm) – Handgelenk (Finger), 1080er-Bildpunkte
         self.inner = (np.abs(xx - 540 * K) < 95 * K) & (yy > 470 * K) & (yy < 690 * K)
     def net(self, x):
         x = x[BOX].astype(np.float32); x = np.concatenate([x / 127.5 - 1, np.clip((x - self.T) / 48, -2, 2)], -1)[None]; L = []
@@ -113,7 +114,8 @@ class Mask:
                 cap(wide, H[a], H[b], 34); cap(tight, H[a], H[b], (30 if palm else 21) * K * size)
             cv2.fillConvexPoly(tight, cv2.convexHull(H[[0, 1, 5, 9, 13, 17]].astype(np.int32)), 1)
             # Arm- und Handerkennung sind unabhängig. Treffen sie sich am Handgelenk, stimmen die Fingerpunkte.
-            trust = np.hypot(*(H[0] - W)) < 48 * K
+            gap = np.hypot(*(H[0] - W)) / K      # neben dem Körper gibt es keine Haut zu verwechseln: großzügiger
+            trust = gap < self.near or gap < 72 and abs(H[0, 0] - 540 * K) > 150 * K
             area = ((p > .5) & (wide > 0)).sum()
             out |= tight if trust and ((p > .5) & (tight > 0)).sum() > .55 * area else wide
             if trust:
@@ -235,8 +237,11 @@ class Shirt:
         out = X * (1 - a[..., None]) + np.clip(col, 0, 255) * a[..., None]
         return np.clip(out, 0, 255).astype(np.uint8)
 
+NEAR = {'18757': 130}                      # „Traktor“: Armerkennung springt, Fingerpunkte stimmen (von Hand geprüft)
+
 def process(path, out, det, mask, shirt):
     frames, fps = read(path)
+    mask.near = NEAR.get(os.path.basename(path)[:-4], 48)
     arm, hand = det(frames); prob = mask(frames, arm, hand)
     res = [shirt.frame(f, arm[i], prob[i]) for i, f in enumerate(frames)]
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{N}x{N}', '-r', str(fps), '-i', '-',
