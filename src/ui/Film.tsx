@@ -1,9 +1,12 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, type VideoHTMLAttributes } from 'react'
+import { istIOS } from './Geraet'
 
 /**
  * Video ohne Player-Knöpfe. Manche iPhone-Browser blenden ihre eigene Steuerung über
  * jedem Video ein (Pause, ±10 Sekunden, Abdunkeln), auch ohne `controls`. Darum läuft das
- * Video unten und sein Bild wird auf eine Zeichenfläche darüber übertragen.
+ * Video dort unten und sein Bild wird auf eine Zeichenfläche darüber übertragen.
+ * Überall sonst zeigt sich das Video selbst: Auf manchen Android-Handys bleibt die
+ * Zeichenfläche stehen (bekannter Fehler, z. B. Firefox am Samsung).
  */
 export const Film = forwardRef<HTMLVideoElement, VideoHTMLAttributes<HTMLVideoElement>>(
   function Film({ className = '', 'aria-label': label, poster, ...rest }, ref) {
@@ -12,8 +15,8 @@ export const Film = forwardRef<HTMLVideoElement, VideoHTMLAttributes<HTMLVideoEl
     useImperativeHandle(ref, () => video.current!, [])
 
     useEffect(() => {
-      const v = video.current!, c = flaeche.current!, stift = c.getContext('2d')
-      if (!stift) return
+      const v = video.current!, c = flaeche.current, stift = c?.getContext('2d')
+      if (!c || !stift) return
       let bild = 0, zuletzt = -1
       const malen = () => {
         bild = requestAnimationFrame(malen)
@@ -26,6 +29,11 @@ export const Film = forwardRef<HTMLVideoElement, VideoHTMLAttributes<HTMLVideoEl
       return () => cancelAnimationFrame(bild)
     }, [])
 
+    if (!istIOS) return (
+      <div className={`film ${className}`}>
+        <video ref={video} {...rest} poster={poster} disablePictureInPicture disableRemotePlayback tabIndex={-1} role="img" aria-label={label} />
+      </div>
+    )
     return (
       <div className={`film ${className}`}>
         <video ref={video} {...rest} disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-hidden />

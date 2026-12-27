@@ -50,3 +50,30 @@ export function AlsApp() {
 /** Kleiner Hinweis auf der Startseite, solange die App noch im Browser läuft. */
 export const AppHinweis = () => alsApp() || !(istIOS || istAndroid) ? null
   : <a className="app-hinweis" href="#/ich">📲 <span>Leg dir Handzeichen als App aufs Handy</span></a>
+
+/* Viele Handys (Samsung: „Animationen entfernen“) schalten Bewegung ab. Dann ruht auch Murmel, außer man will es hier anders. */
+const BEWEGUNG = 'handzeichen-bewegung'
+const ruhe = matchMedia('(prefers-reduced-motion: reduce)')
+const merken = (w: string) => { try { localStorage.setItem(BEWEGUNG, w) } catch { /* gilt dann nur bis zum Schließen */ } document.documentElement.dataset.bewegung = w }
+try { document.documentElement.dataset.bewegung = localStorage.getItem(BEWEGUNG) ?? '' } catch { /* egal */ }
+
+/** Frage auf der Startseite (`einmal`) oder Schalter unter „Ich“. Nur wenn das Handy Animationen abgeschaltet hat. */
+export function Bewegung({ einmal = false }: { einmal?: boolean }) {
+  const [w, setW] = useState(document.documentElement.dataset.bewegung ?? '')
+  const [aus, setAus] = useState(ruhe.matches)
+  useEffect(() => { const h = () => setAus(ruhe.matches); ruhe.addEventListener('change', h); return () => ruhe.removeEventListener('change', h) }, [])
+  const wahl = (x: string) => { merken(x); setW(x) }
+  if (!aus || (einmal && w)) return null
+  if (einmal) return (
+    <section className="bewegung-hinweis">
+      <p><strong>Dein Handy hat Animationen ausgeschaltet.</strong> Soll sich hier trotzdem alles bewegen?</p>
+      <div className="reihe"><button className="knopf" onClick={() => wahl('an')}>Ja, bewegen</button><button className="knopf leise" onClick={() => wahl('aus')}>Nein, ruhig lassen</button></div>
+    </section>
+  )
+  return (
+    <div className="wer">
+      <button aria-pressed={w === 'an'} onClick={() => wahl('an')}><strong>Animationen an</strong></button>
+      <button aria-pressed={w !== 'an'} onClick={() => wahl('aus')}><strong>Animationen aus</strong></button>
+    </div>
+  )
+}

@@ -5,7 +5,7 @@ import { curriculum, forecast } from '../engine/plan'
 import { longDate, toDate, today, WD, weekday } from '../engine/dates'
 import { SOLID_BOX } from '../engine/srs'
 import { AreaPicker } from '../ui/bits'
-import { AlsApp, dateiSpeichern } from '../ui/Geraet'
+import { AlsApp, Bewegung, dateiSpeichern } from '../ui/Geraet'
 import { DayPicker, TempoPicker } from './Start'
 
 /** Kalender-Datei mit wöchentlicher Erinnerung an den Lerntagen. */
@@ -94,6 +94,7 @@ export function Ich({ onNew }: { onNew: () => void }) {
           <button aria-pressed={!p.leftHanded} onClick={() => update({ leftHanded: false })}><strong>Rechtshändig</strong></button>
           <button aria-pressed={p.leftHanded} onClick={() => update({ leftHanded: true })}><strong>Linkshändig</strong></button>
         </div>
+        <Bewegung />
       </section>
       <section><h2>Wer lernt hier?</h2>
         <div className="personen">

@@ -16,24 +16,37 @@ export function SignVideo({ sign, controls = false, slow: slow0 = false, small =
   const [slow, setSlow] = useState(slow0)
   const [paused, setPaused] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [steht, setSteht] = useState(false)
   const rate = slow ? 0.45 : 0.85
 
-  useEffect(() => { setFailed(false); setPaused(false); setSlow(slow0) }, [sign.id, slow0])
+  useEffect(() => { setFailed(false); setPaused(false); setSteht(false); setSlow(slow0) }, [sign.id, slow0])
   useEffect(() => {
     const v = ref.current
     if (!v) return
     v.defaultPlaybackRate = rate
     v.playbackRate = rate
-    const start = () => { v.play().catch(() => {}) }
     if (paused) v.pause()
-    else v.play().catch((e: DOMException) => {
-      // Stromsparmodus sperrt das automatische Abspielen: Knopf auf „Weiter“ stellen, beim nächsten Tippen starten.
-      if (e.name !== 'NotAllowedError' || ref.current !== v) return
-      if (controls) setPaused(true)
-      else document.addEventListener('click', start, { once: true })
-    })
-    return () => { clearTimeout(timer.current); document.removeEventListener('click', start) }
-  }, [rate, paused, sign.id, failed, controls])
+    else v.play().catch((e: DOMException) => { if (e.name === 'NotAllowedError' && ref.current === v) setSteht(true) })
+    return () => clearTimeout(timer.current)
+  }, [rate, paused, sign.id, failed])
+
+  // Wächter: Läuft das Video trotz allem nicht (Autoplay am Handy aus, Akku sparen …), kommt ein großer Startknopf.
+  // Kleine Videos haben keinen Knopf, sie starten beim nächsten Tippen irgendwo.
+  useEffect(() => {
+    if (paused || failed) { setSteht(false); return }
+    let zeit = -1, still = 0
+    const t = setInterval(() => {
+      const v = ref.current
+      if (!v || document.hidden || (v.readyState < 2 && v.networkState === v.NETWORK_LOADING)) return // lädt noch
+      if (v.currentTime !== zeit) { if (zeit >= 0) setSteht(false); zeit = v.currentTime; still = 0; return }
+      still++
+      if (still === 3) { if (v.ended) v.currentTime = 0; v.play().catch(() => {}) }
+      if (still >= 5) setSteht(true)
+    }, 400)
+    const tippen = () => { const v = ref.current; if (v?.paused && !v.ended) v.play().catch(() => {}) }
+    document.addEventListener('click', tippen)
+    return () => { clearInterval(t); document.removeEventListener('click', tippen) }
+  }, [paused, failed, sign.id])
 
   const again = () => {
     timer.current = window.setTimeout(() => {
@@ -55,6 +68,7 @@ export function SignVideo({ sign, controls = false, slow: slow0 = false, small =
         className={leftHanded ? 'gespiegelt' : ''} onEnded={again} onError={() => setFailed(true)}
         aria-label={label ?? 'Gebärde als Video'}
       />
+      {controls && steht && !paused && <button className="grosser-start" onClick={() => { ref.current?.play().catch(() => {}) }}><span aria-hidden="true">▶</span>Abspielen</button>}
       {controls && (
         <div className="video-knoepfe">
           <button onClick={() => setPaused(p => !p)}>{paused ? '▶ Weiter' : '⏸ Stopp'}</button>

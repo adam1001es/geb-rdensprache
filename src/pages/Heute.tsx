@@ -6,7 +6,7 @@ import { relDay, today, WD, weekday } from '../engine/dates'
 import { SOLID_BOX } from '../engine/srs'
 import { vorladen } from '../ui/vorladen'
 import { Murmel } from '../ui/Murmel'
-import { AppHinweis } from '../ui/Geraet'
+import { AppHinweis, Bewegung } from '../ui/Geraet'
 import { WEEK } from './Start'
 import { startSession } from './Lernen'
 
@@ -41,6 +41,7 @@ export function Heute() {
         </div>
         <Murmel mood={plan.length ? 'winkt' : 'jubelt'} size={190} />
       </section>
+      <Bewegung einmal />
 
       {plan.length > 0 && (
         <section>

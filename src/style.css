@@ -149,6 +149,8 @@ input:focus-visible { border-color: var(--haupt); outline-offset: 0; }
 .video-knoepfe { position: absolute; z-index: 2; inset: auto 10px 10px; display: flex; justify-content: space-between; gap: 8px; }
 .video-knoepfe button { min-height: 48px; padding: 6px 14px; border-radius: 99px; background: #ffffffe8; color: var(--tinte); font-weight: 600; font-size: 1rem; }
 .video-knoepfe [aria-pressed='true'] { background: var(--sonne); }
+.grosser-start { position: absolute; z-index: 2; inset: 0; margin: auto; width: 128px; height: 128px; display: grid; place-content: center; justify-items: center; border-radius: 50%; background: var(--farbe); color: #fff; font-weight: 700; box-shadow: 0 4px 18px #0005; }
+.grosser-start span { font-size: 2.6rem; line-height: 1; }
 .zwei-buehnen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; width: 100%; }
 
 /* ---- Lernen ---- */
@@ -286,12 +288,13 @@ i.neu { background: var(--neu); } i.wdh { background: var(--wdh); }
 @keyframes hoch { from { opacity: 0; transform: translateY(40px); } }
 @keyframes hopp { 40% { transform: scale(1.07); } }
 @keyframes wackel { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) { :root:not([data-bewegung='an']) *, :root:not([data-bewegung='an']) *::before, :root:not([data-bewegung='an']) *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
 /* ---- Als App aufs Handy ---- */
 .schritte { display: grid; gap: 10px; counter-reset: s; }
 .schritte li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; counter-increment: s; }
 .schritte li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sonne); color: #3a2a00; font-weight: 700; }
+.bewegung-hinweis { padding: 16px 18px; border-radius: 20px; background: var(--papier); }
 .app-hinweis { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 12px 18px; border-radius: 20px; background: var(--papier); font-weight: 600; }
 
 /* ---- Handy im Querformat: alles auf einen Blick ---- */
