@@ -247,7 +247,8 @@ class Shirt:
         out = X * (1 - a[..., None]) + np.clip(col, 0, 255) * a[..., None]
         return np.clip(out, 0, 255).astype(np.uint8)
 
-NEAR = {'18757': 130}                      # „Traktor“: Armerkennung springt, Fingerpunkte stimmen (von Hand geprüft)
+# Armerkennung sitzt daneben, die Fingerpunkte stimmen (von Hand geprüft): z. B. „Traktor“, „Tarif“, „Block“, „Akne“
+NEAR = {'18757': 130, **dict.fromkeys(['12936', '12941', '13560', '14186', '15793', '16492', '18613', '19148'], 200)}
 
 def process(path, out, det, mask, shirt):
     frames, fps = read(path)
