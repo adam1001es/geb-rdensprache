@@ -50,7 +50,9 @@ def read(path):
     while True:
         ok, x = c.read()
         if not ok: return out, fps
-        out.append(x)
+        # Einzelne Bilder sind schon beim Anbieter kaputt (Hintergrund fehlt): voriges Bild wiederholen.
+        e = np.concatenate([x[:80, :80].reshape(-1, 3), x[:80, -80:].reshape(-1, 3)]).astype(int)
+        out.append(out[-1] if out and (abs(e.mean() - 192) > 12 or e.std() > 10) else x)
 
 class Detect:
     def __init__(self, models):
@@ -102,7 +104,7 @@ class Mask:
         return p
     def hands(self, p, arm, hand):
         """Netz-Ergebnis, aber nur in der Nähe der Hände. Sicher erkannte Finger bleiben immer frei."""
-        out, core = np.zeros((N, N), np.uint8), np.zeros((N, N), np.uint8)
+        out, core, self.fingers = (np.zeros((N, N), np.uint8) for _ in range(3))
         for s in (0, 1):
             E, W, H = arm[s, 1], arm[s, 2], hand[s]
             wide, tight = np.zeros((N, N), np.uint8), np.zeros((N, N), np.uint8)
@@ -112,12 +114,17 @@ class Mask:
             for a, b in BONES:
                 palm = b in (1, 5, 9, 13, 17)
                 cap(wide, H[a], H[b], 34); cap(tight, H[a], H[b], (30 if palm else 21) * K * size)
+                cap(self.fingers, H[a], H[b], 9)
             cv2.fillConvexPoly(tight, cv2.convexHull(H[[0, 1, 5, 9, 13, 17]].astype(np.int32)), 1)
             # Arm- und Handerkennung sind unabhängig. Treffen sie sich am Handgelenk, stimmen die Fingerpunkte.
             gap = np.hypot(*(H[0] - W)) / K      # neben dem Körper gibt es keine Haut zu verwechseln: großzügiger
             trust = gap < self.near or gap < 72 and abs(H[0, 0] - 540 * K) > 150 * K
+            sure = trust
+            # Am tätowierten Arm sitzt das Handgelenk oft zu tief. Liegt die Hand genau in Verlängerung des Unterarms, stimmt sie trotzdem.
+            u, v = W - E, H[0] - W
+            trust |= gap < 120 and u @ v > .84 * np.hypot(*u) * np.hypot(*v) and np.hypot(*(H[9] - W)) > np.hypot(*v)
             area = ((p > .5) & (wide > 0)).sum()
-            out |= tight if trust and ((p > .5) & (tight > 0)).sum() > .55 * area else wide
+            out |= tight if sure and ((p > .5) & (tight > 0)).sum() > .55 * area else wide
             if trust:
                 for a, b in BONES: cap(core, H[a], H[b], (19 if b in (1, 5, 9, 13, 17) else 14 if b < 3 else 11.5) * K * size)
                 cv2.fillConvexPoly(core, cv2.convexHull(H[[0, 1, 5, 9, 13, 17]].astype(np.int32)), 1)
@@ -153,7 +160,8 @@ class Mask:
         for k, f in enumerate(frames):
             x = cv2.resize(f, (N, N), interpolation=cv2.INTER_AREA)
             p = self.net(x) * (1 - cv2.GaussianBlur(self.logo(x), (0, 0), .8))
-            m = np.maximum(self.hands(p, arm[k], hand[k]) * (1 - self.logo(x)), cv2.GaussianBlur(self.forearms(x, arm[k], hand[k]), (0, 0), .8))
+            arms = self.forearms(x, arm[k], hand[k])
+            m = np.maximum(self.hands(p, arm[k], hand[k]) * (1 - self.logo(x)), cv2.GaussianBlur(arms, (0, 0), .8))
             # Sicherung: Große Flächen, die das Netz klar als Hand sieht, nie übermalen – auch wenn die Fingerpunkte danebenliegen.
             rest = cv2.morphologyEx(((p > .6) & (m < .5)).astype(np.uint8), cv2.MORPH_OPEN, ell(11))
             n, lab, st, _ = cv2.connectedComponentsWithStats(rest)
@@ -163,8 +171,9 @@ class Mask:
             for j in range(1, n):       # winzige Löcher schließen
                 if st[j, 4] < 25: m[lab == j] = 1
             n, lab, st, _ = cv2.connectedComponentsWithStats((m > .3).astype(np.uint8))
-            for j in range(1, n):       # lose Flecken entfernen
-                if st[j, 4] < 250: m[lab == j] = 0
+            for j in range(1, n):       # lose Flecken entfernen (Haut oder Tattoo weit weg von Fingern und Unterarm)
+                own = (lab == j) & ((self.fingers > 0) | (arms > .5))
+                if st[j, 4] < 250 or st[j, 4] < 1500 and not own.any(): m[lab == j] = 0
             out.append(m)
         p = np.stack(out[:1] + out + out[-1:])
         return p[:-2] * .2 + p[1:-1] * .6 + p[2:] * .2
@@ -189,6 +198,7 @@ class Shirt:
         sh = cv2.GaussianBlur(np.where(w > .02, sh / np.maximum(w, .02), 160).astype(np.float32), (0, 0), 6) / 165
         g = self.T.max(2).astype(int) - self.T.min(2); fig = ~((g < 7) & (np.abs(self.T.min(2).astype(int) - 190) < 9)) & (yy > 440 * K)
         self.top = np.where(fig.any(0), fig.argmax(0), N).astype(np.float32)      # Oberkante des Körpers je Spalte
+        self.mid = (np.abs(xx - self.cx) < 95 * K) & (yy > 545 * K) & (yy < 690 * K)      # hier ist nie Hintergrund, nur das graue Logo
         self.torso = (np.abs(xx - self.cx) < 128 * K) & (yy < 690 * K) & self.below
         # oben etwas Licht, unten nahtlos in das vorhandene schwarze Oberteil
         self.base = 21 + 9 * ramp(yy, 700 * K, 470 * K) * np.clip(sh, .7, 1.15)
@@ -196,7 +206,7 @@ class Shirt:
     def frame(self, f, arm, prob):
         X = cv2.resize(f, (N, N), interpolation=cv2.INTER_AREA).astype(np.float32)
         mx, mn = X.max(2), X.min(2)
-        bg = (mx - mn < 7) & (np.abs(mn - 190) < 9)
+        bg = (mx - mn < 7) & (np.abs(mn - 190) < 9) & ~self.mid
         front = prob > .5
 
         # Über der Schulterlinie (mit den Schultern gehoben) kann kein Shirt sein – was dort ist, ist Hand oder Hintergrund.
