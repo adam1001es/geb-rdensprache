@@ -43,7 +43,7 @@ export function build(text: string, katalog: Entry[], lokal: Set<string>, base: 
     const [a, b] = line.replace(/^\*/, '').split(',').map(t => signs.get(byTitle.get(t.trim())?.id ?? ''))
     if (!a || !b) { missing.push(`ähnlich: ${line}`); continue }
     ;(a.twins ??= []).push(b.id); (b.twins ??= []).push(a.id)
-    if (line.startsWith('*')) { a.mouth = b.word; b.mouth = a.word }
+    if (line.startsWith('*')) { a.mouth = [a.mouth, b.word].filter(Boolean).join('“ und „'); b.mouth = [b.mouth, a.word].filter(Boolean).join('“ und „') }
   }
   return { areas, signs, missing }
 }

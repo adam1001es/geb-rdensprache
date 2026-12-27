@@ -18,3 +18,26 @@ schlafen, Herbst
 Rot, Rosa
 nett, Firma
 Respekt, Spital
+* Sauber, Roh
+* Karotte, Roh
+* Gasse, Straße
+* allein, selbst
+* Park, Land (Staat)
+* Gender, Geschlecht
+* gescheit, Intelligent
+* Station, Haltestelle
+* Gesundheit, Gesund
+* Spittelau, Spital
+* Floridsdorf, Bauer
+* Organisation, Gesellschaft
+Spittelau, Respekt
+Krieau, Kagran
+Lainz, Leopoldau
+Lüge, komisch
+Dauer, Bankomat
+Klick (Mausklick), Klage
+Beruf, kein
+kein, nicht
+Note (Schulnote), nicht
+unser, wir
+wer, englisch
