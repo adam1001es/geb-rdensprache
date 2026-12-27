@@ -26,10 +26,11 @@ npm run build    # fertige Seite in dist/
 |---|---|
 | `src/data/lehrplan.txt` | Bereiche, Einheiten und Wörter – einfache Textdatei |
 | `src/data/aehnlich.txt` | Gebärden, die sich zu ähnlich sehen, um sie gegeneinander abzufragen |
+| `src/data/fehlt.txt` | häufige Wörter ohne Video, die App verlinkt dafür andere Wörterbücher |
 | `src/data/eigene.json` | eigene Aufnahmen (siehe unten) |
 | `src/data/katalog.json` | alle Gebärden des Anbieters, erneuern mit `npm run gebaerden` |
 
-Nach Änderungen am Lehrplan `npm run videos` ausführen (braucht ffmpeg), dann `npm test`. Neue Videos zeigen die Figur zuerst im Original-Outfit; `scripts/tshirt.py` zieht ihr das T-Shirt an (Anleitung oben in der Datei, als Eingabe die Original-Videos in 1080 px verwenden).
+Nach dem Erneuern des Katalogs `npm run videos` ausführen (braucht ffmpeg), dann `npm test`. Neue Videos zeigen die Figur zuerst im Original-Outfit; `scripts/tshirt.py` zieht ihr das T-Shirt an (Anleitung oben in der Datei, als Eingabe die Original-Videos in 1080 px verwenden).
 
 **Eigene Aufnahme ergänzen**, z. B. für ein fehlendes Wort: Video nach `public/gebaerden/eigen-danke.mp4` und Vorschaubild nach `public/gebaerden/eigen-danke.webp` legen, `"eigen-danke"` in `src/data/lokal.json` eintragen und in `eigene.json`:
 
@@ -41,7 +42,7 @@ Danach das Wort in `lehrplan.txt` verwenden. Aufnahmen am besten von gehörlosen
 
 ## Was noch fehlt
 
-Der Anbieter hat (Stand Dezember 2026) keine Videos für einige sehr häufige Wörter, zum Beispiel *danke, ja, hallo, tschüss, gut, du, Arzt, Brot, Kaffee, sieben, elf, gelb, schwarz, Mittwoch, Samstag, Winter*. Auch das Fingeralphabet ist nicht enthalten. Nichts davon wurde nachgebaut, damit niemand falsche Gebärden lernt.
+Im offenen Katalog fehlen (Stand Dezember 2026) über 200 sehr häufige Wörter, zum Beispiel *danke, ja, hallo, tschüss, gut, du, Arzt, Brot, Kaffee, sieben, elf, gelb, schwarz, Mittwoch, Samstag, Winter*. Auch das Fingeralphabet ist nicht enthalten. Nichts davon wurde nachgebaut, damit niemand falsche Gebärden lernt.
 
 ## Quellen und Rechte
 

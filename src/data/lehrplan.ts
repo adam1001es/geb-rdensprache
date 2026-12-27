@@ -47,3 +47,12 @@ export function build(text: string, katalog: Entry[], lokal: Set<string>, base: 
   }
   return { areas, signs, missing }
 }
+
+/** Häufige Wörter ohne Video. Was inzwischen ein Video hat, fällt heraus. */
+export function leseFehlt(text: string, signs: Iterable<Sign>): { titel: string; woerter: string[] }[] {
+  const da = new Set([...signs].map(s => s.word.toLowerCase()))
+  return text.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => {
+    const cut = l.indexOf(':')
+    return { titel: l.slice(0, cut), woerter: l.slice(cut + 1).split(';').map(w => w.trim()).filter(w => !da.has(w.toLowerCase())) }
+  }).filter(g => g.woerter.length)
+}

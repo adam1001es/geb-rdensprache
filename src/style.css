@@ -302,3 +302,14 @@ i.neu { background: var(--neu); } i.wdh { background: var(--wdh); }
   .schritt { gap: 8px; }
 }
 .links a { display: inline-flex; align-items: center; min-height: 48px; }
+
+/* ---- Wörter ohne Video ---- */
+.fehlt { width: 100%; padding: 14px 18px; border-radius: var(--rund); background: var(--papier); }
+.fehlt summary { min-height: 48px; display: flex; align-items: center; font: 700 1.15rem/1.25 var(--kopf); cursor: pointer; list-style: none; }
+.fehlt summary::-webkit-details-marker { display: none; }
+.fehlt summary::after { content: '+'; margin-left: auto; font-size: 1.6rem; line-height: 1; }
+.fehlt[open] summary::after { content: '–'; }
+.fehlt h3 { margin: 18px 0 8px; }
+.woerter { display: flex; flex-wrap: wrap; gap: 8px; }
+.woerter a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 14px; background: var(--grund); color: var(--tinte); text-decoration: none; font-weight: 600; }
+.woerter a span { color: var(--leise); margin-left: 4px; }

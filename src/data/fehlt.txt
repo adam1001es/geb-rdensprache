@@ -1,0 +1,16 @@
+# Häufige Wörter, zu denen der Anbieter kein Video hat. Die App verweist dafür auf andere Wörterbücher.
+# Kommt ein Video dazu (Katalog oder eigene Aufnahme), verschwindet das Wort hier von selbst.
+Höflich sein: danke; ja; hallo; servus; tschüss; auf Wiedersehen; guten Morgen; guten Tag; gute Nacht; Entschuldigung; gut
+Ich und du: du; er; sie; mein; dein; Name; heißen; wohnen; Mann; Frau; Oma; Opa; Geschwister
+Fragen: wie; wo; warum; wie viel; vielleicht; und; aber; weil; hier; viel; wenig; nichts
+Gebärdensprache: gehörlos; schwerhörig; hörend; Gebärdensprache; Fingeralphabet; Hörgerät
+Tun: haben; wollen; möchten; müssen; wissen; denken; sagen; sprechen; hören; sehen; essen; gehen; kommen; machen; lesen; lachen; öffnen; schließen
+Zahlen: sieben; elf; fünfzehn; sechzig; siebzig; neunzig; Million
+Zeit: Morgen; Abend; Tag; Monat; Mittwoch; Samstag; Dezember; Winter; Weihnachten; Ostern; Geburtstag
+Zuhause: Haus; Tür; Fenster; Tisch; Garten; Schlüssel; Fernseher; Buch; Lampe
+Essen: Brot; Semmel; Butter; Käse; Fleisch; Fisch; Reis; Nudeln; Kartoffel; Salat; Kuchen; Zucker; Salz; Kaffee; Saft; Glas; Messer; Gabel; Hunger
+Tiere und Natur: Katze; Kuh; Schwein; Vogel; Hase; Löwe; Elefant; Sonne; Regen; Schnee; Mond; heiß; kalt
+Farben: gelb; schwarz
+Unterwegs: Auto; Zug; Straßenbahn; Fahrrad; Flugzeug; Fahrkarte; links; rechts; geradeaus; Österreich; Deutschland
+Gesundheit: Arzt; Ärztin; Apotheke; Fieber; Tablette; Spritze; Zahn; Auge; Nase; Mund; Hand; Arm; Rücken; Allergie; Impfung; müde
+Arbeit und Technik: Chef; Chefin; Urlaub; Krankenstand; Hammer; Schraube; Säge; Drucker; Passwort; Bildschirm; Geld

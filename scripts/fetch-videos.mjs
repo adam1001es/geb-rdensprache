@@ -1,4 +1,4 @@
-// Lädt die Videos aller Gebärden im Lehrplan, verkleinert sie (540 px, ohne
+// Lädt die Videos aller Gebärden im Katalog, verkleinert sie (540 px, ohne
 // Untertitelspur) und legt sie nach public/gebaerden. Braucht ffmpeg.
 // Bereits vorhandene Dateien werden übersprungen. Aufruf: npm run videos
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
@@ -10,15 +10,7 @@ const run = promisify(execFile)
 const root = new URL('..', import.meta.url).pathname
 const out = join(root, 'public/gebaerden')
 const katalog = JSON.parse(readFileSync(join(root, 'src/data/katalog.json')))
-const text = readFileSync(join(root, 'src/data/lehrplan.txt'), 'utf8')
-const titles = new Set()
-for (const line of text.split('\n')) {
-  if (!line.trim() || /^(#|==)/.test(line)) continue
-  for (const p of line.slice(line.indexOf(':') + 1).split(';')) {
-    const m = p.trim().match(/^\S+\s+([^=]+)/); if (m) titles.add(m[1].trim())
-  }
-}
-const want = [...titles].map(t => katalog.find(e => e.word === t)).filter(Boolean)
+const want = katalog
 mkdirSync(out, { recursive: true })
 const queue = want.filter(e => !existsSync(join(out, `${e.id}.webp`)))
 const failed = []

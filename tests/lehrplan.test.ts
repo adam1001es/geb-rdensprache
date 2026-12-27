@@ -27,15 +27,21 @@ it('fast gleiche Gebärden treten im Quiz nie gegeneinander an', () => {
     for (const t of signs.get(id)!.twins!) expect(all).not.toContain(t)
   }
 })
-it('zu jedem Lehrplan-Wort liegt das Video bei', () => {
-  for (const id of new Set(areas.flatMap(a => a.units.flatMap(u => u.signs)))) {
+it('zu jeder Gebärde liegt das Video bei', () => {
+  for (const id of signs.keys()) {
     expect(lokal).toContain(id)
     expect(existsSync(`public/gebaerden/${id}.mp4`) && existsSync(`public/gebaerden/${id}.webp`), id).toBe(true)
   }
 })
+it('die Liste fehlender Wörter nennt nur Wörter ohne Video', () => {
+  const da = new Set([...signs.values()].map(s => s.word.toLowerCase()))
+  const roh = readFileSync('src/data/fehlt.txt', 'utf8').split('\n').filter(l => l && !l.startsWith('#')).flatMap(l => l.slice(l.indexOf(':') + 1).split(';').map(w => w.trim()))
+  expect(roh.filter(w => da.has(w.toLowerCase()))).toEqual([])
+  expect(new Set(roh).size).toBe(roh.length)
+})
 it('Umfang', () => {
   const n = new Set(areas.flatMap(a => a.units.flatMap(u => u.signs))).size
   console.log(areas.length, 'Bereiche', areas.flatMap(a => a.units).length, 'Einheiten', n, 'Gebärden')
-  expect(n).toBeGreaterThan(300)
+  expect(n).toBeGreaterThan(1000)
   for (const s of signs.values()) expect(s.src).toMatch(/^(https:|\/gebaerden\/)/)
 })

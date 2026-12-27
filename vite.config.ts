@@ -23,7 +23,7 @@ export default defineConfig({
         // Videos kommen beim ersten Ansehen in den Speicher und gehen danach auch offline.
         runtimeCaching: [{
           urlPattern: ({ url }) => url.pathname.includes('/gebaerden/'), handler: 'CacheFirst',
-          options: { cacheName: 'gebaerden', rangeRequests: true, cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 1500 } },
+          options: { cacheName: 'gebaerden', rangeRequests: true, cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 4000 } },
         }],
       },
     }),

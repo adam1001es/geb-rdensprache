@@ -16,12 +16,23 @@ Ganz nah: 👩 Mama; 👨 Papa; 👦 Bruder; 👧 Schwester; 👶 Baby
 Eltern und Kinder: 👩‍🦰 Mutter; 👨‍🦰 Vater; 👫 Eltern; 👧 Tochter; 👦 Sohn
 Verwandte: 🧔 Onkel; 👱‍♀️ Tante; 🧑 Cousin; 👩 Cousine; 🧒 Neffe
 Zusammen leben: 🏡 Familie; ❤️ Liebe; 💍 Heiraten=heiraten; 💑 Ehepaar; 🫂 zusammen
+Mehr Verwandte: 🧑 Schwager; 👵 Schwiegermutter; 🤵 Schwiegersohn; 👦 Halbbruder
+Große und Kleine: 👧 Mädchen; 👦 Bub; 👩 Dame; 🧔 Herr; 🧑 Person
 
 == zahlen | Zahlen | Zählen mit den Händen | 🔢 | #1d4ed8 | alltag | ja
 Die ersten Zahlen: 1️⃣ ein; 2️⃣ zwei; 3️⃣ drei; 4️⃣ vier; 5️⃣ Fünf=fünf
 Weiter zählen: 6️⃣ Sechs=sechs; 8️⃣ acht; 9️⃣ neun; 🔟 zehn; 0️⃣ Null=null
 Über zehn: 🔢 zwölf; 🔢 dreizehn; 🔢 vierzehn; 🔢 sechzehn; 🔢 siebzehn
 Große Zahlen: 🔢 zwanzig; 🔢 vierzig; 🔢 fünfzig; 💯 Hundert=hundert; 🔢 tausend
+Zahlen, die noch fehlen: 🔢 achtzehn; 🔢 Neunzehn=neunzehn; 🔢 dreissig=dreißig; 🔢 achtzig; 🔢 Fünfhundert=fünfhundert
+Von 21 bis 25: 🔢 einundzwanzig; 🔢 zweiundzwanzig; 🔢 dreiundzwanzig; 🔢 vierundzwanzig; 🔢 fuenfundzwanzig=fünfundzwanzig
+Von 26 bis 29: 🔢 sechsundzwanzig; 🔢 siebenundzwanzig; 🔢 achtundzwanzig; 🔢 neunundzwanzig
+Von 31 bis 35: 🔢 einunddreißig; 🔢 zweiunddreissig=zweiunddreißig; 🔢 dreiunddreissig=dreiunddreißig; 🔢 vierunddreissig=vierunddreißig; 🔢 fuenfunddreissig=fünfunddreißig
+Von 36 bis 39: 🔢 sechsunddreissig=sechsunddreißig; 🔢 siebenunddreissig=siebenunddreißig; 🔢 achtunddreissig=achtunddreißig; 🔢 neununddreissig=neununddreißig
+Von 41 bis 45: 🔢 einundvierzig; 🔢 zweiundvierzig; 🔢 dreiundvierzig; 🔢 vierundvierzig; 🔢 fuenfundvierzig=fünfundvierzig
+Von 46 bis 49: 🔢 sechsundvierzig; 🔢 siebenundvierzig; 🔢 achtundvierzig; 🔢 neunundvierzig
+Wie oft: 🔁 viermal; 🔁 siebenmal; 🔁 achtmal; 🔁 zehnmal
+Messen und wiegen: 📏 Meter; 📐 Zentimeter; 🛣️ Kilometer; ⚖️ Kilo; 🧴 Liter
 
 == tiere | Tiere | Vom Igel bis zum Eisbären | 🐻 | #a16207 | alltag | ja
 Lieblingstiere: 🐶 Hund; 🐴 Pferd; 🐻 Bär; 🐭 Maus; 🐾 Tier
@@ -41,39 +52,68 @@ Auf dem Teller: 🥚 Ei; 🍲 Suppe; 🌭 Wurst; 🍫 Schokolade; 🍨 Nachspeis
 Mahlzeiten: 🥐 Frühstück; 🍽️ Mittagessen; 🌙 Abendessen; 😋 Appetit; 👩‍🍳 kochen
 Typisch Österreich: 🫘 Fisolen; 🍑 Marille; 🌰 Maroni; 🍷 Wein; 🍺 Bier
 Im Restaurant: 🍴 Restaurant; 📝 bestellen; 🧾 Rechnung; 💶 bezahlen; 😋 Gefallen=gefallen
+Obst aus der Ferne: 🍍 Ananas; 🥝 Kiwi; 🍊 Orange (Frucht)=Orange (Obst); 🍑 Pfirsich; 🍇 Weintraube
+Süß und gesund: 🫐 Himbeere; 🍊 Mandarine; 🥜 Nuss; 🧺 Obst; 🍯 Honig
+Mehr Gemüse: 🥦 Brokkoli; 🌱 Spargel; 🥬 Spinat; 🥒 Zucchini; 🌽 Mais
+Für den Eintopf: 🫘 Bohne; 🥣 LInsen=Linsen; 🧄 Knoblauch; 🥬 Weisskohl=Weißkohl; 🍄 Pilz
+Mehr Getränke: 🥤 Getränk; 💦 Mineralwasser; 🧃 Orangensaft; 🥤 Cola; 🧋 Eistee
+So schmeckt es: 😖 bitter; 🍋 Sauer=sauer; 🍉 saftig; 🍎 reif; 🥩 Roh=roh
+Zum Naschen und Backen: 🍦 Eis; 🍬 Kaugummi; 🍞 Toast; 🥟 Teig; 🧈 Fett
+Heiß und kalt: 🔥 grillen; 🍳 braten; ♨️ Ofen; 🧊 Eiswürfel
+Im Kaffeehaus: ☕ Café; 🍻 Lokal; 🙋 Gast; 🧥 Garderobe
 
 == gefuehle | Gefühle | Zeigen, wie es dir geht | 💛 | #7e22ce | alltag | ja
 Schöne Gefühle: 😄 Freude; 🥰 lieb; 🦁 Mut; 🏅 stolz; 🤣 Spaß
 Schwere Gefühle: 😞 enttäuscht; 😬 Nervös=nervös; 🤯 Stress; 😒 Neidisch=neidisch; 😭 weinen
 So sind Menschen: 🙂 nett; 😁 Freundlich=freundlich; 🤍 Ehrlich=ehrlich; 😇 brav; 😤 Grantig=grantig
 Miteinander: 👯 Freundschaft; 🔐 vertrauen; 🎖️ Respekt; 🍀 hoffen; 💕 verlieben
+Gute Laune: 😃 froh; 🤩 begeistert; 🌞 Lebensfreude; 😂 Witz; 🎢 spannend
+Wenn es schwer ist: 😤 schmollen; 🧍 allein; 😵 überfordern; 😓 anstrengend; 😟 Unruhe
+Menschen beschreiben: 😎 cool; 💐 charmant; 👀 aufmerksam; 🤓 gescheit; 🤨 komisch
+Gut miteinander: 🧘 Geduld; 🫶 Rücksicht; 👨‍👩‍👧‍👦 Gemeinschaft; 🃏 Humor; 🌱 Trost
 
 == zuhause | Zuhause | Küche, Bad und Bett | 🏠 | #0f766e | alltag | ja
 Räume: 🏠 Wohnung; 🍳 Küche; 🛁 Bad; 🛏️ Schlafzimmer; 🛋️ Wohnzimmer
 Möbel: 🛏️ Bett; 🛋️ Sofa; 🪑 Sessel; 🗄️ Kasten (Möbel)=Kasten; 🧶 Teppich
 Im Haushalt: 🧽 Putzen=putzen; 🧺 waschen; 🗑️ Müll; 😴 schlafen; 🧹 Haushalt
 Küche und Bad: 🥄 Löffel; 🍽️ Teller; 🥣 Geschirr; 🛁 Badewanne; 🧖 Handtuch
+Mehr Räume: 🪜 Keller; 🚪 Vorraum; 🧸 Kinderzimmer; 📦 Abstellraum; 🛏️ Gästezimmer
+Mehr Möbel: 🪑 Möbel; 🗄️ Kommode; 🌙 Nachtkasten; 💡 Stehlampe; 💺 Klappsessel
+Haus und Wohnung: 🏡 Zuhause=zuhause; 💶 Miete; 🌡️ Heizung; 🏢 Stock (Stockwerk)=Stockwerk; 📦 Umzug
+Im Badezimmer: 🛁 baden; 🧖 Abtrocknen=abtrocknen; 🧴 eincremen; 🧺 Wäsche
 
 == kleidung | Kleidung | Von der Mütze bis zu den Socken | 👕 | #4338ca | alltag | ja
 Jeden Tag: 👖 Hose; 🧥 Jacke; 👗 Kleid; 🧶 Pullover; 🧦 Socken
 Wenn es kalt ist: 🎩 Hut; 🧢 Mütze; 🧣 Schal; 👢 Stiefel; 🔥 Warm=warm
 Dazu passt: 👗 Rock; 👔 Anzug; 🪢 Gürtel; 👜 Tasche; 🎒 Rucksack
+Noch mehr Kleidung: 👚 Bekleidung; 🦺 Weste; 🩳 Kurzhose=kurze Hose; 🩲 Unterhose; 🧦 Strumpfhose
+Stoff und Mode: 🧵 Stoff (Textil)=Stoff; 🏁 Muster; 👠 Mode; 🛋️ Bequem=bequem
 
 == freizeit | Freizeit und Sport | Spielen, tanzen, Schi fahren | ⚽ | #15803d | alltag | ja
 Spiel und Spaß: 🎲 Spielen=spielen; ⚽ Ball; 🏃 Sport; 🏊 Schwimmen=schwimmen; 💃 tanzen
 Im Winter: ⛷️ Schifahren; ⛸️ Eislaufen; 🎿 Langlauf; 🧊 Eis (Glatteis)=Glatteis; 🧖 Sauna
 Kreativ sein: 🖌️ Malen=malen; ✂️ basteln; 🎸 Gitarre; 🎹 Klavier; 🎵 Musik
 Ausgehen: 🎬 Kino; 🎭 Theater; 🏛️ Museum; 🎉 Party; 🎁 feiern
+Mehr Sport: 🎾 Tennis; 🏇 reiten; ⛵ Segeln=segeln; 🎳 Bowling; 🧘 Yoga
+Gewinnen: 🏹 Bogenschießen; 🏋️ Fitness; 📣 Trainer; 🏆 Sieg; 🏟️ Stadion
+Spielen und schauen: 🎮 Spiel; 🧩 Puzzle; 🛝 Schaukel; 🎞️ Film; 📻 Radio
+Kunst und Bühne: 🖼️ Kunst; 🎶 Lied; 🎼 Oper; 🩰 Ballett; 🎭 Schauspieler
+Etwas unternehmen: 🚶 Ausflug; ⛺ Zelt; 🦁 Zoo; 🏊 Swimmingpool; 🎈 Freizeit
+Lesen und hören: 📰 Zeitung; 💥 Comic; 💿 CD; 📚 Lexikon; 🎤 Interview
 
 == maerchen | Märchen | Froschkönig und Frau Holle | 🏰 | #9d174d | alltag | ja
 Bekannte Märchen: 🧺 Rotkäppchen; 🍎 Schneewittchen; 🌹 Dornröschen; 👠 Aschenputtel; 🐸 Froschkönig
 Märchenwelt: 🧙 Hexe; 🏰 Schloss (Burg)=Schloss; ❄️ Frau Holle; 🍪 Hänsel Gretel=Hänsel und Gretel; 👼 Engel
 Fantasie: 🤡 Clown; 👑 Kaiser; 🧦 Pippi Langstrumpf; 🎅 Nikolaus; 🌙 Träumen=träumen
+Heldengeschichten: 🦸 Held; 🏰 Burg; 🗺️ Abenteuer; ⚔️ Schwertkampf; 🏹 Jäger
 
 == natur | Natur und Wetter | Berge, Seen und Donner | 🌲 | #166534 | alltag | ja
 Draußen: 🌳 Baum; 🌼 Blume; ⛰️ Berg; 🏞️ See; 🌲 Wald
 Wetter: 🌤️ Wetter; 💨 Wind; 🌪️ Sturm; ⛈️ donner=Donner; ☁️ bewölkt
 Entdecken: 🏞️ Fluss; 🌊 Meer; 🏝️ Insel; 🪨 Stein; ⭐ Stern
+Rund um die Erde: 🌍 Erde; 🍃 Natur; 🏖️ Sand; 🏜️ Wüste; 🌅 Horizont
+Pflanzen: 🪴 Pflanze; 🌿 Ast; 🍃 Blatt (Pflanze)=Blatt; 🍎 Apfelbaum; 🧺 pflücken
+Auf dem Land: 🚜 Bauernhof; 👨‍🌾 Bauer; 🏘️ Dorf; 🌾 Mühle; ⛲ Brunnen
 
 == zeit | Zeit | Wochentage, Monate, Uhr | 🗓️ | #0369a1 | alltag | ja
 Heute und morgen: 📍 heute; ⏪ Gestern=gestern; ⚡ jetzt; ⏩ später; 🔜 sofort
@@ -83,6 +123,9 @@ Zeitspannen: ⏱️ Minute; ⏰ Stunde; 📆 Woche; 🎈 Wochenende; 🗓️ Jah
 Erste Jahreshälfte: ❄️ Jänner; 🎭 Februar; 🌱 März; 🌧️ April; 🌷 Mai
 Zweite Jahreshälfte: 🌞 Juli; 🏖️ August; 🍎 September; 🍂 Oktober; 🌫️ November
 Jahreszeiten: 🌸 Frühling; ☀️ Sommer; 🍁 Herbst; 🌞 Juni; 🔄 immer
+Uhrzeit: 🕰️ Uhr; 🕔 fünf Uhr; 🕗 8 Uhr=acht Uhr; 🕘 9 Uhr=neun Uhr; 🕛 00 Uhr=null Uhr
+Früher und später: ⏮️ Früher=früher; 🌃 spät; 🏃 Zu spät=zu spät; ✋ Moment; 🔮 Zukunft
+Rund um die Zeit: ⌛ Zeit; ⏱️ Sekunde; 📅 Wochentag; 🗓️ heuer; ⏳ Dauer
 
 == unterwegs | Unterwegs | Öffis, Reise, Weg finden | 🚆 | #b45309 | alltag | ja
 Öffis: 🚇 U-Bahn; 🚌 Autobus; 🚆 Bahn; 🚕 Taxi; 🚗 fahren
@@ -90,6 +133,10 @@ Am Bahnhof: 🚉 Bahnhof; 🚏 Haltestelle; 🛤️ Bahnsteig; 🚪 einsteigen; 
 Weg finden: 🛣️ Straße; ↪️ Ecke; 🧭 Richtung; 🌉 Brücke; 🗺️ Stadtplan
 Auf Reisen: 🧳 Koffer; ✈️ Flughafen; 🌍 Reise; 🛂 Pass; 🏖️ Ausland
 Linien in Wien: 🔴 U eins=U1; 🟣 U zwei=U2; 🟠 U drei=U3; 🟢 U vier=U4; 🟤 U sechs=U6
+Auf der Strecke: 🚦 Verkehr; 🥾 Weg; 🛤️ Gleis; 🚉 Station; ➡️ Fahrtrichtung
+In der Stadt: 🏞️ Park; 🏛️ Rathaus; 🏘️ Gasse; 🗺️ Bezirk; 🏢 Gebäude
+Im Urlaub: 📷 Tourist; 🛏️ Doppelzimmer; 🎟️ Eintritt; 🚪 Ausgang; 🚐 abholen
+Himmelsrichtungen: ⬆️ nord=Nord; ⬇️ Süd; ⬅️ West; 🧭 Orientierung
 
 == oesterreich | Österreich | Städte und Bundesländer | 🏔️ | #c81e3a | alltag | ja
 Große Städte: 🎡 Wien; 🕰️ Graz; 🏭 Linz; 🎼 Salzburg; 🏔️ Innsbruck
@@ -102,6 +149,8 @@ Im Geschäft: 🛒 einkaufen; 🏪 Geschäft; 💳 Kassa; 💸 Teuer=teuer; 🏷
 Geld: 💶 Euro; 🪙 cent=Cent; 👛 Geldbörse; 🏧 Bankomat; 🏦 Bank (Geldinstitut)=Bank
 Wo kaufe ich ein: 🥖 Bäckerei; 🧼 Drogerie; 🧺 Markt; 🎪 Flohmarkt; ⭐ Preis
 Bezahlen und sparen: 🐷 Sparen=sparen; 💰 kosten; 🆓 gratis; 🔄 überweisen; 📉 Steuer
+Ware und Werbung: 📦 Produkt; 🛍️ Auswahl; 📢 Werbung; 🥤 Automat; 🔑 Verleih
+Einnahmen und Ausgaben: 📈 Einnahme; 📉 Ausgaben; 💵 Anzahlung; 🤝 Provision; 🏷️ Günstig=günstig
 
 == medizin | Medizin und Pflege | Für Ordination, Spital und Pflege | 🩺 | #0e7490 | beruf | nein
 Krank oder gesund: 🤒 krank; 💪 Gesund=gesund; ⚡ Schmerz; 🏥 Spital; 💊 Medizin
@@ -114,6 +163,10 @@ Ansteckung: 🦠 Virus; 🧫 Bakterien; 🤧 Anstecken=anstecken; 🌡️ Krankh
 Im Spital: 🔪 operiert; 🦴 Gips; ✂️ Eingriff; 🧴 Urin; 🩸 Blutung
 Schwangerschaft: 🤰 Schwanger=schwanger; 👶 Geburt; 🌸 Gebärmutter; 💊 Antibabypille; 🛡️ Verhütungsmittel
 Diagnose und Termin: 🎗️ Krebs; 🔁 chronisch; 🧈 Cholesterin; 🛟 Vorsorge; 📅 Termin
+Mehr vom Körper: 🫁 Brust; 🌀 Darm; 🦾 Gliedmaßen; 💇 Haar; 🧬 Anatomie
+Wie fühlt es sich an: 🤚 spüren; 🌡️ Empfindlich=empfindlich; 😮‍💨 ausruhen; ⚖️ Gewicht; 🍏 Gesundheit
+Versichert sein: 🛡️ Versicherung; 🪪 Versicherter; 🏢 Pensionsversicherungsanstalt; 🧑‍⚕️ Versorgung
+Sexuelle Gesundheit: 🛡️ Kondom; 🎗️ Aids; 🦠 Herpes; 🩺 Gebärmutterhals; 🏥 Abtreibung
 
 == notfall | Notfall | Schnell das Richtige zeigen | 🚨 | #dc2626 | beruf | ja
 Hilfe holen: 🚑 Rettung; 🚒 Feuerwehr; 🚓 Polizei; 🆘 helfen; ❗ dringend
@@ -129,6 +182,9 @@ Material: 🔩 Metall; 🧲 Eisen; 🪵 Holz; 🟠 Kupfer; 🛞 Gummi
 Prüfen und Sicherheit: ✅ Kontrolle; 🧪 testen; 🟢 Funktioniert=funktioniert; 🦺 Sicherheit; 📖 Bedienungsanleitung
 Fahrzeuge: 🚚 Lastwagen; 🚜 Traktor; 🛞 Reifen; 🛑 bremsen; 🛣️ Autobahn
 Bauen und Handwerk: 🏗️ bauen; 🪚 Tischler; 🎨 Lackierer; 🧱 Fliesen; 🏚️ renovieren
+Im Netz: 🌐 Online=online; 🔗 Link; 🔢 digital; 🖥️ System; 📸 Instagram
+Planen und bauen: 📘 Anleitung; ✏️ Skizze; 📐 entwerfen; 🧱 Modul; 🏗️ aufbauen
+Rund ums Auto: 🚙 Allrad; 🅰️ Automatik; 🚗 Fahrschulauto; 🛞 Fahrsicherheitskurs
 
 == arbeit | Arbeit und Büro | Team, Termin, Vertrag | 💼 | #1e40af | beruf | nein
 Im Beruf: 💼 arbeiten; 🪪 Beruf; 🏢 Büro; 🏭 Firma; 🪑 Arbeitsplatz
@@ -136,6 +192,11 @@ Im Team: 🧑‍💼 Kollege; 👥 Team; 🗣️ Sitzung; 📅 Termin; 📊 Proj
 Bewerben: 📨 bewerben; 📄 Bewerbung; ✍️ Arbeitsvertrag; 💶 Lohn; 🎓 Ausbildung
 Mit Kunden: 🛍️ Kunde; 📦 Auftrag; ⏳ Frist; ☎️ Kontakt; 💡 Lösung
 Rechte am Arbeitsplatz: 📜 Kollektivvertrag; 🕘 Arbeitszeit; 📭 arbeitslos; 🚪 entlassen; 👵 Pension
+Im Betrieb: 🏭 Betrieb; 🏢 Abteilung; 👔 Direktor; 🧭 Leitung; 🕘 Dienst
+Der Berufsweg: 🧑‍🎓 Lehrling; 🧪 Praktikum; 📄 Bewerber; 🧠 Erfahrung; 📈 Karriere
+Wie ich arbeite: 💼 berufstätig; 🧑‍💻 Selbstständig=selbstständig; 🤲 freiwillig; 🌤️ Arbeitsklima; 🧹 Reinigungskraft
+Büroalltag: 📝 Notiz; 📆 Terminkalender; ❌ absagen; 🗄️ Archiv; 🖊️ Anmeldung
+Gut geplant: 🗂️ Organisation; 📋 Plan; ♟️ Strategie; 🏁 Ergebnis; 📑 Bericht
 
 == schule | Schule und Bildung | Kindergarten bis Uni | 🎓 | #6d28d9 | beruf | ja
 In der Schule: 🏫 Schule; 📚 lernen; 👩‍🏫 Lehrer; 📝 Aufgabe; ⏸️ Pause
@@ -143,6 +204,9 @@ Schreiben und zeichnen: ✍️ schreiben; ✏️ Stift; 📄 Papier; 🔤 Buchst
 Üben: 💪 üben; ✅ richtig; ❌ falsch; 🙈 Fehler; 🎨 Kindergarten
 Fächer: 🔢 Mathematik; 🧬 Biologie; ➕ Rechnen=rechnen; 🗣️ Deutsch; 📒 Fach
 Abschluss und Uni: 📜 Zeugnis; 🎓 Matura; 🏛️ Uni; 👨‍🏫 Vorlesung; 📚 Bibliothek
+Im Unterricht: 🧑‍🏫 Unterricht; 💯 Note (Schulnote)=Schulnote; 📌 Thema; 💬 Satz; 🔤 Wort
+Formen: ⚽ Kugel; ▭ Rechteck; ⭕ Ring; ➖ Strich; 🪜 Stufe
+Weiterlernen: 🎓 Bildung; 🏫 Volkshochschule; 💶 Stipendium; 🧠 Experte; 📖 Literatur
 
 == amt | Amt und Recht | Formulare, Behörde, Gericht | 🏛️ | #57534e | beruf | nein
 Beim Amt: 🏛️ Behörde; 📋 Formular; ✍️ Unterschreiben=unterschreiben; 🪪 Ausweis; 📨 Antrag
@@ -150,9 +214,86 @@ Daten angeben: 📍 Adresse; 📅 Datum; 🖊️ ausfüllen; 📝 anmelden; ℹ�
 Recht: ⚖️ Recht; 👩‍⚖️ Gericht; 🧑‍💼 Anwalt; 📜 Vertrag; 📣 Einspruch
 Anzeige und Schutz: 🚓 Polizei; 📢 Anzeige; 🎭 Betrug; 🛡️ Schutz; 🚫 Strafe
 Politik: 🗳️ Wahl; 🏛️ Parlament; 🤵 Bundespräsident; 👔 Bundeskanzler; 🧑‍🤝‍🧑 Bürger
+Formulare ausfüllen: ✍️ Eintragen=eintragen; ☑️ ankreuzen; ✅ bestätigen; 🙋 Anspruch; 🤝 Sozialamt
+Vor Gericht: 📜 Verfassungsgericht; 🏛️ Verwaltungsgericht; 🔨 Urteil; 📂 Klage; 🕊️ unschuldig
+Staat und Volk: 🏳️ Staat; 👥 Volk; 👨‍👩‍👧‍👦 Bevölkerung; 🇺🇳 Vereinte Nationen; 🪖 Bundesheer
+Wenn Grenzen verletzt werden: ✋ belästigen; 👣 verfolgen; 📵 Stalking; 🔨 Vandalismus; 📹 Überwachung
 
 == kultur | Gehörlosenkultur | Sprache, Vereine, Rechte | 🧏 | #0d9488 | alltag | nein
 Sprache: 🗣️ Sprache; 🔤 Alphabet; 📖 Wörterbuch; 📐 Grammatik; 🏔️ Dialekt
 Dolmetschen: 🧑‍🏫 Dolmetscher; 🔀 dolmetschen; 🔄 übersetzen; 📡 Kommunikation; 💬 Gespräch
 Gemeinschaft: 🏛️ Gehörlosenbund; 🎭 Gehörlosentheater; 🏅 Gehörlosensportverband; 👥 Verein; 🎨 Kultur
 Gleiche Rechte: ♿ Barrierefrei=barrierefrei; 🌍 Inklusion; ⚖️ Diskriminierung; 🌈 Vielfalt; 🧭 Selbstbestimmt=selbstbestimmt
+Aus der Gehörlosenwelt: 🤲 Klassifikator; 📉 Audiogramm; 🎓 Gallaudet; 🧔 Clerc; 🏛️ Landesverband
+
+== reden | Miteinander reden | Wir, ihr, kann ich, darf ich | 💬 | #b45309 | alltag | ja
+Wir alle: 👥 wir; 🫵 ihr; 🏡 unser; 🙋 selbst; 👫 beide
+Zustimmen und ablehnen: 🤝 einverstanden; 👌 passt; 💡 Klar=klar; 🚫 nicht; 🈳 kein
+Können und müssen: 💪 kann; 🙅 kann nicht; ❗ muss; 😌 muss nicht; ✅ darf
+Nachfragen: 🤔 Wozu=wozu; 👉 welche; 🧑‍🏫 erklären; 📎 Beispiel; 🎯 genau
+Sich kennenlernen: 👋 Kennenlernen=kennenlernen; 🙂 kennen; 🗨️ erzählen; 👂 Zuhoeren=zuhören; 😮 aha
+
+== kleinewoerter | Kleine Wörter | auch, oder, ohne, sehr | 🔗 | #0e7490 | alltag | ja
+Verbinden: ➕ auch; 🔀 oder; ❔ Wenn=wenn; 💪 trotzdem; ➡️ dann
+Womit und warum: 🚫 ohne; 🎯 Für=für; 💬 wegen; 🔁 sonst; 👍 dafür
+Von wo bis wo: 🏠 von; 🏁 bis; ➡️ nach; ⏮️ vor; ⏳ seit
+Wie viel: 🔝 sehr; ➕ Mehr=mehr; ➖ weniger; ✋ Genug=genug; 💯 Alle=alle
+Oft oder selten: 🔁 oft; 🌗 Manchmal=manchmal; 🌑 Selten=selten; 🚫 niemals; 1️⃣ Einmal=einmal
+Ganz oder halb: 🔵 Ganz=ganz; 🌓 Halb=halb; 🤏 fast; 📏 Ungefähr=ungefähr
+Der Reihe nach: ▶️ Beginn; 🔚 Ende; ⏭️ Weiter=weiter; 🔙 zurück; 🔂 wieder
+Hier und dort: 🌍 überall; 📥 Innen=innen; 📍 Nah=nah; 🔭 weit; ↩️ vorbei
+Meine Meinung: 🙏 glauben; 💡 Idee; 👍 toll; 🤷 egal; ⚠️ Problem
+
+== gegenteile | Wie ist etwas? | Groß und klein, alt und neu | 🐘 | #7c3aed | alltag | ja
+Groß und klein: 🐘 Gross=groß; 🐜 Klein=klein; 📏 Lang=lang; ✂️ Kurz=kurz; 🗼 hoch
+Alt und neu: 👴 alt; 🧒 Jung=jung; ✨ neu; 🌺 schön; 👹 Hässlich=hässlich
+Leicht und schwer: 🪶 Leicht=leicht; 🏋️ Schwer=schwer; 💪 Stark=stark; 🥀 schwach; 🧗 schwierig
+Zum Anfassen: 🧸 weich; 🪨 Hart=hart; 🔪 Scharf=scharf; 🧊 glatt; 🏜️ trocken
+Mehr und weniger: 🌑 Dunkel=dunkel; 🔇 Leise=leise; 🥛 voll; ↔️ Breit=breit; 🤏 eng
+Gut und schlecht: 👎 Schlecht=schlecht; 🏅 besser; 🌟 Perfekt=perfekt; 😖 Schlimm=schlimm; 💎 echt
+Gleich oder anders: 🔀 verschieden; 🦄 besonders; 🥨 typisch; 😐 Normal=normal; 🌗 anders
+So sind manche: 🧠 Intelligent=intelligent; 🦥 Faul=faul; 🙂 sympathisch; 🧐 streng; 🐕 Treu=treu
+
+== tun | Was wir tun | Geben, sitzen, probieren | 🏃 | #ea580c | alltag | ja
+Kommen und gehen: 👉 komm; 🛬 Ankommen=ankommen; 🚶 vorbeigehen; ⏩ beeilen; 🧭 unterwegs
+Sitzen und stehen: 🪑 sitzen; 🧍 Stehen=stehen; 🛌 liegen; 🪢 ziehen
+Geben und nehmen: 🤲 Geben=geben; ✊ Nehmen=nehmen; 📥 bekommen; 🔄 Leihen=leihen; 🛍️ Kaufen=kaufen
+Anfangen und aufhören: ▶️ anfangen; ⏹️ aufhören; 🥄 probieren; 🎯 versuchen; 🙌 Mitmachen=mitmachen
+Nachdenken: 🤔 Überlegen=überlegen; 💭 erinnern; ⚖️ entscheiden; 🔍 vergleichen; 🫥 Ignorieren=ignorieren
+Fühlen und spüren: 😄 freuen; 🤚 fühlen; 👃 riechen; 😳 Schämen=schämen; 😔 bedauern
+Mit den Händen: 🔓 aufmachen; 📦 einpacken; 💧 Giessen=gießen; 📸 fotografieren; 🪵 Schnitzen=schnitzen
+Füreinander da sein: 🤝 unterstützen; 🧑‍🍼 betreuen; 👀 aufpassen; 🥄 Füttern=füttern; 🧰 vorbereiten
+Miteinander reden: 🗣️ besprechen; 🙋 vorschlagen; 😠 Schimpfen=schimpfen; 🗯️ Tratschen=tratschen; 🤥 Lüge
+Dürfen und sollen: ✅ erlauben; 📜 Regel; 📌 Pflicht; 👉 Soll=soll; 🙅 soll nicht
+
+== welt | Länder und Sprachen | Von Ungarn bis Japan | 🌍 | #0284c7 | alltag | ja
+Europa: 🇬🇷 Griechenland; 🇭🇺 Ungarn; 🇸🇪 Schweden; 🇦🇩 Andorra; ⛰️ Südtirol
+Weit weg: 🇯🇵 Japan; 🇦🇺 Australien; 🇪🇬 Ägypten; 🇦🇫 Afghanistan
+Süden von Amerika: 🇨🇱 Chile; 🇨🇺 Kuba; 🌎 Südamerika
+Land und Sprache: 🗺️ Land (Staat)=Land; 🏡 Heimat; 🇬🇧 englisch; 🇫🇷 französisch; 🏛️ Latein
+
+== wienlinien | Wiener Stationen | U-Bahn und Stadtteile | 🚇 | #be123c | alltag | nein
+U1 im Norden: 🔴 Leopoldau; 🔴 Großfeldsiedlung; 🔴 Rennbahnweg; 🔴 Kagran; 🔴 Alte Donau
+U1 durch die Stadt: 🔴 Kaisermühlen VIC; 🔴 Donauinsel; 🔴 Praterstern; 🔴 Schwedenplatz; 🔴 Karlsplatz
+U1 im Süden: 🔴 Taubstummengasse; 🔴 Altes Landgut; 🔴 Neulaa; 🔴 Oberlaa
+U2 im Osten: 🟣 Seestadt; 🟣 Aspern Nord; 🟣 Donauspital; 🟣 Stadlau; 🟣 Donaumarina
+U2 in die Stadt: 🟣 Krieau; 🟣 Messe Prater; 🟣 Schottenring; 🟣 Schottentor
+U3: 🟠 Gasometer; 🟠 Erdberg; 🟠 Stubentor; 🟠 Volkstheater; 🟠 Westbahnhof
+U4 im Westen: 🟢 Hütteldorf; 🟢 Ober Sankt Veit; 🟢 Unter Sankt Veit; 🟢 Braunschweiggasse; 🟢 Hietzing
+U4 weiter: 🟢 Meidling Hauptstraße; 🟢 Margaretengürtel; 🟢 Kettenbrückengasse; 🟢 Rossauerlände=Roßauer Lände; 🟢 Friedensbrücke
+U6 im Süden: 🟤 Siebenhirten; 🟤 Erlaa; 🟤 Alterlaa; 🟤 Am Schöpfwerk; 🟤 Niederhofstraße
+U6 am Gürtel: 🟤 Längenfeldgasse; 🟤 Burggasse; 🟤 JosefstädterStraße=Josefstädter Straße; 🟤 Michelbeuern AKH; 🟤 Nussdorfer Straße
+U6 über die Donau: 🟤 Spittelau; 🟤 Dresdner Straße; 🟤 Neue Donau; 🟤 Floridsdorf; 🟢 Heiligenstadt
+Stadtteile: 📍 Meidling; 📍 Lainz; 📍 Rodaun; 📍 Atzgersdorf; 📍 Neuwaldegg
+Mehr Stadtteile: 📍 Pötzleinsdorf; 📍 Großjedlersdorf; 📍 Kaiserebersdorf; 📍 Rudolfsheim
+Bekannte Orte: 🎤 Stadthalle; 🔭 Urania; 🖼️ Museumsquartier; 🏥 Klinik Favoriten
+
+== gesellschaft | Leben und Gesellschaft | Beziehung, Vielfalt, Glaube | 🏙️ | #854d0e | alltag | nein
+Beziehung: 💞 Beziehung; 💍 Verlobt=verlobt; 💔 getrennt; 📄 Scheiden=scheiden; 🖤 Witwe
+Wen ich liebe: 👩‍❤️‍👩 lesbisch; 👨‍❤️‍👨 Schwul=schwul; 🏳️‍🌈 homosexuell; 💑 Hetero=hetero; 🚪 Coming-Out
+Geschlecht: ⚧️ Geschlecht; 🟰 Gender; 🏳️‍⚧️ Trans=trans; 💛 inter; 🌈 Diversität
+Zusammenleben: 👥 Gesellschaft; 🕊️ Freiheit; 🎒 Verantwortung; 👵 Generation; ♿ Behinderung
+Glaube: 🛐 Religion; ⛪ Evangelisch=evangelisch; 🧑‍💼 Pfarrer; ✝️ Christus
+Am Abend ausgehen: 🍸 Bar; 🪩 Disco; 🍹 Cocktail; 🍾 Alkohol; 🥴 Betrunken=betrunken
+Abschied: 🥀 sterben; ⚰️ tot; 🖤 gestorben; 📜 Erbe
+Gedenken: 🕯️ Mauthausen; 🏛️ Gedenkraum; 🪧 Gedenktafel
