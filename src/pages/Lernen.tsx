@@ -88,7 +88,11 @@ function Session({ kind, ids }: { kind: SessionKind; ids: string[] }) {
 
 export function Frage({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => { ref.current?.showModal() }, [])
+  useEffect(() => {
+    const d = ref.current!
+    if (d.showModal) d.showModal()
+    else { d.setAttribute('open', ''); d.classList.add('alt') } // ältere Browser kennen <dialog> nicht
+  }, [])
   return (
     <dialog ref={ref} className="frage" onClose={onClose} onClick={e => { if (e.target === ref.current) onClose() }}>
       <div className="frage-innen">{children}</div>
@@ -97,7 +101,7 @@ export function Frage({ children, onClose }: { children: React.ReactNode; onClos
 }
 
 const Wort = ({ s, big = false }: { s: Sign; big?: boolean }) => (
-  <span className={big ? 'wort gross' : 'wort'}>{s.emoji && <span aria-hidden="true">{s.emoji}</span>}{s.word}</span>
+  <span className={big ? 'wort gross' : 'wort'}>{s.emoji && <span aria-hidden="true">{s.emoji}</span>}<span>{s.word}</span></span>
 )
 
 function StepView({ step, done, kid }: { step: Step; done: (r: Result) => void; kid: boolean }) {
@@ -178,7 +182,7 @@ function Bedeutung({ s, options, done, kid }: { s: Sign; options: Sign[]; done: 
   return <>
     <h1 className="auftrag">Was bedeutet diese Gebärde?</h1>
     <SignVideo sign={s} controls />
-    <div className={`auswahl${kid ? ' gross' : ''}`}>
+    <div className={`auswahl${kid ? ' gross' : ''}${options.length === 3 ? ' drei' : ''}`}>
       {options.map(o => (
         <button key={o.id} disabled={a !== null} onClick={() => setA(o.id)}
           className={a === null ? '' : o.id === s.id ? 'richtig' : o.id === a ? 'daneben' : 'blass'}>

@@ -16,7 +16,7 @@ const areas = [
   area('tech', 'beruf', [ids('t', 5), ids('u', 5)]),
 ]
 const all = areas.flatMap(a => a.units.flatMap(u => u.signs))
-const signs = new Map<string, Sign>(all.map(id => [id, { id, word: id, src: id + '.mp4', page: '' }]))
+const signs = new Map<string, Sign>(all.map(id => [id, { id, word: id, src: id + '-film.webp', page: '' }]))
 const profile = (o: Partial<Profile> = {}): Profile => ({
   id: 'x', name: 'x', audience: 'erwachsene', areas: ['med', 'tech'], perDay: 4, days: [], leftHanded: false,
   cards: {}, log: {}, extraNew: { day: 0, n: 0 }, created: 0, ...o,

@@ -3,9 +3,9 @@ import type { Area, Sign } from '../engine/types'
 interface Entry { id: string; word: string; src: string; poster?: string; page: string }
 
 /** Liest lehrplan.txt und verknüpft jedes Wort mit dem Video aus dem Katalog. */
-export function build(text: string, katalog: Entry[], lokal: Set<string>, base: string, aehnlich = '') {
-  const local = (e: Entry): Sign => lokal.has(e.id)
-    ? { ...e, src: `${base}gebaerden/${e.id}.mp4`, poster: `${base}gebaerden/${e.id}.webp` }
+export function build(text: string, katalog: Entry[], filme: Record<string, number[]>, base: string, aehnlich = '') {
+  const local = (e: Entry): Sign => filme[e.id]
+    ? { ...e, bogen: filme[e.id], src: `${base}gebaerden/${e.id}-film.webp`, poster: `${base}gebaerden/${e.id}.webp` }
     : { ...e }
   const signs = new Map<string, Sign>(katalog.map(e => [e.id, local(e)]))
   const byTitle = new Map<string, Entry>()

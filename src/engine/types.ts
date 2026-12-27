@@ -2,8 +2,10 @@ export interface Sign {
   id: string
   word: string
   emoji?: string
-  /** Adresse des Videos bzw. GIFs */
+  /** Adresse des Bilderbogens (alle Einzelbilder der Gebärde) */
   src: string
+  /** Aufbau des Bogens: Bilder, Spalten, x, y, Breite, Höhe, Bilder je Sekunde */
+  bogen?: number[]
   poster?: string
   /** Seite des Originals (Quellenangabe) */
   page: string

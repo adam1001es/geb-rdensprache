@@ -22,6 +22,16 @@ const NAV = [
   { to: '/ich', name: 'Ich', icon: 'M12 4a4 4 0 110 8 4 4 0 010-8zm0 10c5 0 8 2.500 8 6H4c0-3.500 3-6 8-6z' },
 ]
 
+// Neue Version gefunden: gleich übernehmen, aber nie mitten in einer Übung.
+if ('serviceWorker' in navigator) {
+  const sw = navigator.serviceWorker
+  let neu = false
+  const laden = () => { if (neu && !hash().startsWith('/lernen')) location.reload() }
+  if (sw.controller) sw.addEventListener('controllerchange', () => { neu = true; laden() })
+  window.addEventListener('hashchange', laden)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sw.getRegistration().then(r => r?.update()).catch(() => {}) })
+}
+
 function App() {
   const p = useProfile()
   const [path, setPath] = useState(hash)

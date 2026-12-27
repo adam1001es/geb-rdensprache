@@ -25,7 +25,7 @@ export function AreaPicker({ areas, chosen, onToggle }: { areas: Area[]; chosen:
         <legend>{title}</legend>
         <div className="wahl-raster">
           {xs.map(a => (
-            <label key={a.id} className="wahl" style={{ '--farbe': a.color } as React.CSSProperties}>
+            <label key={a.id} className={`wahl${chosen.includes(a.id) ? ' an' : ''}`} style={{ '--farbe': a.color } as React.CSSProperties}>
               <input type="checkbox" checked={chosen.includes(a.id)} onChange={() => onToggle(a.id)} />
               <span className="wahl-bild" aria-hidden="true">{a.emoji}</span>
               <span>{a.title}</span>

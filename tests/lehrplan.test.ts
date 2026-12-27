@@ -2,11 +2,11 @@ import { existsSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { build } from '../src/data/lehrplan'
 import { Maker } from '../src/engine/session'
-import lokal from '../src/data/lokal.json'
+import filme from '../src/data/filme.json'
 import eigene from '../src/data/eigene.json'
 import katalog from '../src/data/katalog.json'
 
-const { areas, signs, missing } = build(readFileSync('src/data/lehrplan.txt', 'utf8'), [...eigene, ...katalog], new Set(lokal), '/', readFileSync('src/data/aehnlich.txt', 'utf8'))
+const { areas, signs, missing } = build(readFileSync('src/data/lehrplan.txt', 'utf8'), [...eigene, ...katalog], filme, '/', readFileSync('src/data/aehnlich.txt', 'utf8'))
 
 it('jedes Wort im Lehrplan hat ein echtes Video', () => expect(missing).toEqual([]))
 it('jede Einheit bleibt klein (3 bis 5 Gebärden, keine doppelt)', () => {
@@ -27,10 +27,15 @@ it('fast gleiche Gebärden treten im Quiz nie gegeneinander an', () => {
     for (const t of signs.get(id)!.twins!) expect(all).not.toContain(t)
   }
 })
-it('zu jeder Gebärde liegt das Video bei', () => {
-  for (const id of signs.keys()) {
-    expect(lokal).toContain(id)
-    expect(existsSync(`public/gebaerden/${id}.mp4`) && existsSync(`public/gebaerden/${id}.webp`), id).toBe(true)
+it('zu jeder Gebärde liegt das Daumenkino bei', () => {
+  for (const [id, s] of signs) {
+    const [n, spalten, x, y, b, h, fps] = s.bogen!
+    expect(existsSync(`public/gebaerden/${id}.webp`), id).toBe(true)
+    // Größe steht im Kopf der WebP-Datei (VP8): So viele Bilder, wie die Liste verspricht, passen genau hinein.
+    const kopf = readFileSync(`public/gebaerden/${id}-film.webp`).subarray(0, 30)
+    expect([kopf.readUInt16LE(26) & 0x3fff, kopf.readUInt16LE(28) & 0x3fff], id).toEqual([spalten * b, Math.ceil(n / spalten) * h])
+    expect(Math.max(spalten * b, Math.ceil(n / spalten) * h), id).toBeLessThanOrEqual(4096)
+    expect(n >= 10 && fps >= 10 && x + b <= 432 && y + h <= 432, id).toBe(true)
   }
 })
 it('die Liste fehlender Wörter nennt nur Wörter ohne Video', () => {

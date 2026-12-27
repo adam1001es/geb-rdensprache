@@ -30,9 +30,9 @@ npm run build    # fertige Seite in dist/
 | `src/data/eigene.json` | eigene Aufnahmen (siehe unten) |
 | `src/data/katalog.json` | alle Gebärden des Anbieters, erneuern mit `npm run gebaerden` |
 
-Nach dem Erneuern des Katalogs `npm run videos` ausführen (braucht ffmpeg), dann `npm test`. Neue Videos zeigen die Figur zuerst im Original-Outfit; `scripts/tshirt.py` zieht ihr das T-Shirt an (Anleitung oben in der Datei, als Eingabe die Original-Videos in 1080 px verwenden).
+Nach dem Erneuern des Katalogs `npm run videos` ausführen (braucht ffmpeg), dann `python scripts/daumenkino.py`, dann `npm test`. Die Videos liegen in `videos/` und werden nicht veröffentlicht: Die App zeigt daraus gemachte Bilderbögen (`public/gebaerden/*-film.webp`), weil sich Bilder auf jedem Handy und in jedem Browser gleich bewegen. Neue Videos zeigen die Figur zuerst im Original-Outfit; `scripts/tshirt.py` zieht ihr das T-Shirt an (Anleitung oben in der Datei, als Eingabe die Original-Videos in 1080 px verwenden).
 
-**Eigene Aufnahme ergänzen**, z. B. für ein fehlendes Wort: Video nach `public/gebaerden/eigen-danke.mp4` und Vorschaubild nach `public/gebaerden/eigen-danke.webp` legen, `"eigen-danke"` in `src/data/lokal.json` eintragen und in `eigene.json`:
+**Eigene Aufnahme ergänzen**, z. B. für ein fehlendes Wort: Video nach `videos/eigen-danke.mp4` legen, `python scripts/daumenkino.py` ausführen (macht Bilderbogen und Vorschaubild) und in `eigene.json` eintragen:
 
 ```json
 [{ "id": "eigen-danke", "word": "danke", "src": "", "page": "" }]

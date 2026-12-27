@@ -17,7 +17,7 @@ export function Spiegel({ onClose }: { onClose: () => void }) {
     return () => { gone = true; stream?.getTracks().forEach(t => t.stop()) }
   }, [])
   return (
-    <div className="buehne spiegel">
+    <div className={`buehne spiegel${err ? ' ohne' : ''}`}>
       {err ? <p>{err}</p> : <Film ref={ref} autoPlay playsInline muted className="gespiegelt" aria-label="Dein Spiegelbild" />}
       <div className="video-knoepfe"><button onClick={onClose}>✕ Spiegel aus</button></div>
     </div>

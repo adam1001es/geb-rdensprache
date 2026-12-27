@@ -1,6 +1,6 @@
 import { signs } from '../data'
 const done = new Set<string>()
-/** Lädt Videos vollständig vor, damit eine Portion auch ohne Internet klappt. */
+/** Lädt Gebärden vollständig vor, damit eine Portion auch ohne Internet klappt. */
 export function vorladen(ids: string[]) {
   for (const id of ids) {
     const s = signs.get(id)
